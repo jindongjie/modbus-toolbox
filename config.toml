@@ -786,3 +786,122 @@ reg_format = "u16"         # default: every plain register is unsigned 16-bit
 
 [DTSD1352.swap_words_reg]
 # none: word order is high-word-first (ABCD), confirmed by read example
+
+[KKDES_B21C]
+main_mode = "rtu-client"   # RS485 Modbus-RTU; tool acts as master/client
+tcp_port = 502
+tcp_host = "127.0.0.1"     # unused in rtu-* modes
+unit = 1                   # doc: slave address range 1..247 (default not stated)
+holding_count = 18696      # >= (max holding addr 0x4906 = 18694 + 1 reg) + 1
+coil_count = 0             # no coils in this map
+discrete_count = 0         # no discrete inputs in this map
+input_count = 0            # no 3xxxx input registers in this map
+client_tick_ms = 300       # doc: keep >=300 ms between requests at 9600 baud
+ui_tick_ms = 10
+device = "/dev/ttyUSB0"
+baudrate = 9600            # menu supports 1200..19200; default not stated
+databits = 8
+parity = "n"               # doc: no/even/odd programmable; default not stated
+stopbits = 1
+flow = "none"
+reg_format = "u16"         # default: every plain register is unsigned 16-bit
+
+[KKDES_B21C.labels]
+# HOLDING registers only; key = 0-based register index = the doc's hex address
+# ---- read-only electrical parameters (func 03) ----
+16384 = "相电压A (0.1V, x0.1)"
+16386 = "相电压B (0.1V, x0.1)"
+16388 = "相电压C (0.1V, x0.1)"
+16390 = "线电压AB (0.1V, x0.1)"
+16392 = "线电压BC (0.1V, x0.1)"
+16394 = "线电压CA (0.1V, x0.1)"
+16396 = "相电流A (0.001A, x0.001)"
+16398 = "相电流B (0.001A, x0.001)"
+16400 = "相电流C (0.001A, x0.001)"
+16402 = "有功功率A (0.1W, x0.1, 有符号)"
+16404 = "有功功率B (0.1W, x0.1, 有符号)"
+16406 = "有功功率C (0.1W, x0.1, 有符号)"
+16408 = "总有功功率 (0.1W, x0.1, 有符号)"
+16410 = "无功功率A (0.1var, x0.1, 有符号)"
+16412 = "无功功率B (0.1var, x0.1, 有符号)"
+16414 = "无功功率C (0.1var, x0.1, 有符号)"
+16416 = "总无功功率 (0.1var, x0.1, 有符号)"
+16418 = "视在功率A (0.1VA, x0.1, 有符号)"
+16420 = "视在功率B (0.1VA, x0.1, 有符号)"
+16422 = "视在功率C (0.1VA, x0.1, 有符号)"
+16424 = "总视在功率 (0.1VA, x0.1, 有符号)"
+16426 = "功率因数A (0.001, x0.001, 有符号, -1..1)"
+16428 = "功率因数B (0.001, x0.001, 有符号, -1..1)"
+16430 = "功率因数C (0.001, x0.001, 有符号, -1..1)"
+16432 = "总功率因数 (0.001, x0.001, 有符号, -1..1)"
+16434 = "频率 (0.01Hz, x0.01)"
+16436 = "有功电度 (0.01kWh, x0.01)"
+16438 = "无功电度 (0.01kvarh, x0.01)"
+16440 = "正向有功电度 (0.01kWh, x0.01)"
+16442 = "负向有功电度 (0.01kWh, x0.01)"
+16444 = "正向无功电度 (0.01kvarh, x0.01)"
+16446 = "负向无功电度 (0.01kvarh, x0.01)"
+# ---- system setting parameters (func 03 read / 06,10 write, 16-bit) ----
+18432 = "接线方式 (0=三相四线,1=三相三线, 无小数点)"
+18433 = "电压变比PT1 (0.1kV, R/W)"
+18434 = "电压变比PT2 (0.1V, R/W)"
+18435 = "电流变比CT1 (1A, R/W)"
+18436 = "电流变比CT2 (0.1A, R/W)"
+18437 = "通信地址1 (1..247, R/W)"
+18438 = "波特率1 (0=1200,1=2400,2=4800,3=9600,4=19200, R/W)"
+18439 = "数据格式1 (校验/停止位, R/W)"
+18440 = "通信地址2 (1..247, R/W)"
+18441 = "波特率2 (同上, R/W)"
+18442 = "数据格式2 (校验/停止位, R/W)"
+18443 = "开关量输出 (R, bitmap: bit0=报警1动作 bit1=报警2动作, 1=动作)"
+18444 = "开关量输入 (R, bitmap: bit0..3=DI1..DI4, 1=接通)"
+18445 = "遥控输入 (R/W, bitmap: bit0=遥控1 bit1=遥控2, 1=接通)"
+# ---- alarm channel 1 (func 03 read / 06,10 write, 16-bit) ----
+18688 = "第1路报警方式 (R/W)"
+18689 = "第1路报警单位 (0=1,1=K,2=M, R/W)"
+18690 = "第1路报警值 (0.1, R/W)"
+18691 = "第1路回差值 (0.1, R/W)"
+18692 = "第1路报警输出方式 (R, 无小数点)"
+18693 = "第1路动作延时 (0.1s, R/W)"
+18694 = "第1路切除延时 (0.1s, R/W)"
+
+[KKDES_B21C.reg_combinations]
+# all 4-byte "long" read-only params -> signed 32-bit (i32). key = 0-based start address
+16384 = "i32"
+16386 = "i32"
+16388 = "i32"
+16390 = "i32"
+16392 = "i32"
+16394 = "i32"
+16396 = "i32"
+16398 = "i32"
+16400 = "i32"
+16402 = "i32"
+16404 = "i32"
+16406 = "i32"
+16408 = "i32"
+16410 = "i32"
+16412 = "i32"
+16414 = "i32"
+16416 = "i32"
+16418 = "i32"
+16420 = "i32"
+16422 = "i32"
+16424 = "i32"
+16426 = "i32"
+16428 = "i32"
+16430 = "i32"
+16432 = "i32"
+16434 = "i32"
+16436 = "i32"
+16438 = "i32"
+16440 = "i32"
+16442 = "i32"
+16444 = "i32"
+16446 = "i32"
+
+[KKDES_B21C.swap_bytes_reg]
+# none: doc example 00 00 08 98 -> value = 0x00000898 (220.0V), default ABCD
+
+[KKDES_B21C.swap_words_reg]
+# none: word order is high-word-first (ABCD), confirmed by read example
