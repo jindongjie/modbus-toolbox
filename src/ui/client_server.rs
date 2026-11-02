@@ -1921,6 +1921,17 @@ fn render_register_table(
                     )
                 };
                 let mut val = format_register_value(items, i, reg_fmt, swap_bytes, swap_words);
+                // If this register has an expression, evaluate and display the result
+                if let Some(expr) = s.expr_expressions.get(&i) {
+                    match expr.eval(&s.expr_constants, &s.holding, &s.input_registers) {
+                        Ok(result) => {
+                            val = crate::expression::format_f64(result);
+                        }
+                        Err(_) => {
+                            val = "ERR".to_string();
+                        }
+                    }
+                }
                 let mut label = labels.and_then(|l| l.get(i).cloned()).unwrap_or_default();
                 // Show combination info in label if combined
                 if let Some(&combo_fmt) = combinations.and_then(|c| c.get(&i)) {

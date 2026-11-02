@@ -781,6 +781,31 @@ reg_format = "u16"         # default: every plain register is unsigned 16-bit
 378 = "i32"
 530 = "i32"
 
+[DTSD1352.constants]
+PT = 1.0
+CT = 1.0
+VOLT_SCALE = 0.1
+CURR_SCALE = 0.01
+PWR_SCALE = 0.0001
+FREQ_SCALE = 0.01
+NEED_SCALE = 0.001
+
+[DTSD1352.expressions]
+# Voltage expressions (raw * PT * 0.1)
+97 = "reg[97] * PT * VOLT_SCALE"
+98 = "reg[98] * PT * VOLT_SCALE"
+99 = "reg[99] * PT * VOLT_SCALE"
+# Current expressions (raw * CT * 0.01)
+100 = "reg[100] * CT * CURR_SCALE"
+101 = "reg[101] * CT * CURR_SCALE"
+102 = "reg[102] * CT * CURR_SCALE"
+# Frequency (raw * 0.01)
+119 = "reg[119] * FREQ_SCALE"
+# Total active power (raw * 0.0001)
+362 = "reg[362] * PWR_SCALE"
+# Power factor (raw * 0.001)
+383 = "reg[383] * 0.001"
+
 [DTSD1352.swap_bytes_reg]
 # none: doc example 00 00 30 26 -> value = 0x00003026 (default ABCD)
 

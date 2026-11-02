@@ -43,6 +43,8 @@
             input_swap_words: std::collections::HashMap::new(),
             holding_combinations: std::collections::HashMap::new(),
             input_combinations: std::collections::HashMap::new(),
+            expr_constants: std::collections::HashMap::new(),
+            expr_expressions: std::collections::HashMap::new(),
             io_status: None,
             io_fail_streak: 0,
             last_poll_ms: 0,

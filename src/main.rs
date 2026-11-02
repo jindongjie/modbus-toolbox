@@ -1,5 +1,6 @@
 use anyhow::{anyhow, Context, Result};
 use clap::Parser;
+mod expression;
 mod modbus;
 use std::{collections::HashMap, sync::Arc, time::Instant};
 use tokio::sync::{mpsc, RwLock};
@@ -323,6 +324,16 @@ struct Args {
     #[serde(default)]
     swap_words_reg: HashMap<String, String>,
 
+    /// 表达式常量定义 (名称 → 数值)
+    #[arg(skip)]
+    #[serde(default)]
+    constants: HashMap<String, f64>,
+
+    /// 寄存器值表达式 (地址 → 表达式字符串)
+    #[arg(skip)]
+    #[serde(default)]
+    expressions: HashMap<String, String>,
+
     /// 界面语言 (zh-CN 或 en)
     #[arg(long, default_value = "zh-CN")]
     #[serde(skip)]
@@ -355,6 +366,8 @@ impl Default for Args {
             reg_combinations: HashMap::new(),
             swap_bytes_reg: HashMap::new(),
             swap_words_reg: HashMap::new(),
+            constants: HashMap::new(),
+            expressions: HashMap::new(),
             lang: "zh-CN".into(),
         }
     }
@@ -561,6 +574,10 @@ pub struct AppState {
     pub holding_combinations: HashMap<usize, RegDataFormat>,
     /// Input 寄存器组合配置 (primary address → format)
     pub input_combinations: HashMap<usize, RegDataFormat>,
+    /// 表达式常量定义 (名称 → 数值)
+    pub expr_constants: HashMap<String, f64>,
+    /// 寄存器值表达式 (地址 → 解析后的 AST)
+    pub expr_expressions: HashMap<usize, crate::expression::Expr>,
     /// 客户端轮询 IO 状态提示（设备无响应/断开时写入，恢复后清空）
     pub io_status: Option<String>,
     /// 连续 IO 失败计数（区分瞬态超时与持续断开）
@@ -609,6 +626,8 @@ impl Default for AppState {
             input_swap_words: HashMap::new(),
             holding_combinations: HashMap::new(),
             input_combinations: HashMap::new(),
+            expr_constants: HashMap::new(),
+            expr_expressions: HashMap::new(),
             io_status: None,
             io_fail_streak: 0,
             last_poll_ms: 0,
@@ -1936,6 +1955,17 @@ async fn run_session(
             }
         }
     }
+    // Parse expressions from profile into HashMap<usize, Expr>
+    let expr_constants: HashMap<String, f64> = args.constants.clone();
+    let mut expr_expressions: HashMap<usize, crate::expression::Expr> = HashMap::new();
+    for (k, v) in &args.expressions {
+        if let Ok(addr) = k.parse::<usize>() {
+            match crate::expression::Expr::parse(v) {
+                Ok(expr) => { expr_expressions.insert(addr, expr); }
+                Err(e) => eprintln!("Warning: failed to parse expression for register {}: {}", addr, e),
+            }
+        }
+    }
     let state = Arc::new(RwLock::new(AppState {
         holding: vec![0u16; binding_count],
         holding_label,
@@ -1974,6 +2004,8 @@ async fn run_session(
         input_swap_words,
         holding_combinations,
         input_combinations,
+        expr_constants,
+        expr_expressions,
         io_status: None,
         io_fail_streak: 0,
         last_poll_ms: 0,

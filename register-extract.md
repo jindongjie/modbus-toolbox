@@ -76,6 +76,23 @@ i:2 = "f32"                # "i:" prefix = INPUT register bank
 [PROFILE_NAME.swap_words_reg]
 8 = "true"                 # ONLY for multi-register values with word order
                            # reversed (CDAB); "i:" prefix = input bank.
+
+[PROFILE_NAME.constants]
+PT = 1.0                   # named constants for use in expressions
+CT = 1.0
+VOLT_SCALE = 0.1
+
+[PROFILE_NAME.expressions]
+# key = 0-based register address, value = expression string.
+# The expression REPLACES the raw decoded value in the display.
+# Available operators: + - * / ( )
+# Available references:
+#   reg[N]   — raw u16 value of holding register at address N
+#   ireg[N]  — raw u16 value of input register at address N
+#   <name>   — a constant defined in [PROFILE_NAME.constants]
+97 = "reg[97] * PT * VOLT_SCALE"
+100 = "reg[100] * CT * 0.01"
+119 = "reg[119] * 0.01"
 ```
 
 # 5. Decode rules
@@ -88,8 +105,22 @@ i:2 = "f32"                # "i:" prefix = INPUT register bank
     BADC        -> swap_bytes_reg = "true"
     DCBA        -> BOTH byte and word swap = "true"
 - Labels: include unit and common enum values, e.g. 0 = "Run state (0=stop,1=run)".
-- Scale factors: the program shows RAW decoded values — do NOT scale; note the
-  scale (e.g. "x0.1") in the label or summary.
+- Scale factors: two options, pick whichever the doc makes clearer:
+  1. Note the scale (e.g. "x0.1") in the label — the display shows the RAW value.
+  2. Define a named constant in [constants] and an expression in [expressions]
+     so the display shows the SCALED value. Prefer this when the doc gives an
+     explicit formula (e.g. "U = data * PT * 0.1").
+- Expression rules:
+  - Key = 0-based holding register address (no "i:" prefix; expressions are
+    evaluated against holding registers by default — use ireg[N] inside the
+    expression to reference input registers).
+  - The expression replaces the raw decoded value in the UI.
+  - Supported operators: + - * / with standard precedence; parentheses for grouping.
+  - Reference holding registers as reg[N], input registers as ireg[N].
+  - Reference constants by name (must be defined in [constants]).
+  - Integer and float literals are both allowed (42, 3.14, 1.5e-3).
+  - An expression may reference any register address (including its own —
+    e.g. 97 = "reg[97] * 0.1" scales the raw value at 97).
 
 # 6. Self-validate before answering
 1. Every combination's range [start, start+regs_needed) fits within its bank count.
@@ -97,6 +128,8 @@ i:2 = "f32"                # "i:" prefix = INPUT register bank
 3. All keys are 0-based integers; "i:" only in reg_combinations / swap maps.
 4. Every format value is from the step-3 list.
 5. No doc register row was silently dropped.
+6. Every expression references only registers within the bank count and constants
+   defined in [constants]; no circular definitions.
 
 # 7. Answer format
 1. Assumptions (address base, byte order, anything ambiguous) — short table
