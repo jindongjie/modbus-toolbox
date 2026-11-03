@@ -949,6 +949,12 @@ pub async fn run_ui(
                                                             .unwrap_or(ui.reg_format);
                                                         let new_fmt = current_fmt.to_uint();
                                                         combinations.insert(addr, new_fmt);
+                                                        // 手动切换格式 → 显示原始值（忽略表达式）
+                                                        if ui.reg_view == REG_VIEW_INPUT {
+                                                            ui.input_manual_fmt.insert(addr);
+                                                        } else {
+                                                            ui.holding_manual_fmt.insert(addr);
+                                                        }
                                                         let msg = format!("Format: {} @ reg {}", new_fmt.short_label(), addr);
                                                         set_status(&mut ui, msg);
                                                         drop(s);
@@ -983,6 +989,12 @@ pub async fn run_ui(
                                                             .unwrap_or(ui.reg_format);
                                                         let new_fmt = current_fmt.to_int();
                                                         combinations.insert(addr, new_fmt);
+                                                        // 手动切换格式 → 显示原始值（忽略表达式）
+                                                        if ui.reg_view == REG_VIEW_INPUT {
+                                                            ui.input_manual_fmt.insert(addr);
+                                                        } else {
+                                                            ui.holding_manual_fmt.insert(addr);
+                                                        }
                                                         let msg = format!("Format: {} @ reg {}", new_fmt.short_label(), addr);
                                                         set_status(&mut ui, msg);
                                                         drop(s);
@@ -1039,6 +1051,12 @@ pub async fn run_ui(
                                                             };
                                                             combinations.insert(addr, new_fmt);
                                                         }
+                                                        // 手动切换格式 → 显示原始值（忽略表达式）
+                                                        if ui.reg_view == REG_VIEW_INPUT {
+                                                            ui.input_manual_fmt.insert(addr);
+                                                        } else {
+                                                            ui.holding_manual_fmt.insert(addr);
+                                                        }
                                                         let msg = format!("Format: {} @ reg {}", new_fmt.short_label(), addr);
                                                         set_status(&mut ui, msg);
                                                         drop(s);
@@ -1094,6 +1112,12 @@ pub async fn run_ui(
                                                                 _ => unreachable!(),
                                                             };
                                                             combinations.insert(addr, new_fmt);
+                                                        }
+                                                        // 手动切换格式 → 显示原始值（忽略表达式）
+                                                        if ui.reg_view == REG_VIEW_INPUT {
+                                                            ui.input_manual_fmt.insert(addr);
+                                                        } else {
+                                                            ui.holding_manual_fmt.insert(addr);
                                                         }
                                                         let msg = format!("Format: {} @ reg {}", new_fmt.short_label(), addr);
                                                         set_status(&mut ui, msg);
@@ -1921,14 +1945,22 @@ fn render_register_table(
                     )
                 };
                 let mut val = format_register_value(items, i, reg_fmt, swap_bytes, swap_words);
-                // If this register has an expression, evaluate and display the result
-                if let Some(expr) = s.expr_expressions.get(&i) {
-                    match expr.eval(&s.expr_constants, &s.holding, &s.input_registers) {
-                        Ok(result) => {
-                            val = crate::expression::format_f64(result);
-                        }
-                        Err(_) => {
-                            val = "ERR".to_string();
+                // 若用户通过 u/s/h/b 手动切换过该寄存器格式，则显示原始值（忽略表达式）
+                let manual_fmt = if ui.reg_view == REG_VIEW_INPUT {
+                    ui.input_manual_fmt.contains(&i)
+                } else {
+                    ui.holding_manual_fmt.contains(&i)
+                };
+                // 有表达式且未被手动切换格式时，用表达式结果替换显示值
+                if !manual_fmt {
+                    if let Some(expr) = s.expr_expressions.get(&i) {
+                        match expr.eval(&s.expr_constants, &s.holding, &s.input_registers) {
+                            Ok(result) => {
+                                val = crate::expression::format_f64(result);
+                            }
+                            Err(_) => {
+                                val = "ERR".to_string();
+                            }
                         }
                     }
                 }

@@ -1,3 +1,65 @@
+[fkm]
+main_mode = "tcp-client"
+tcp_port = 10699
+tcp_host = "127.0.0.1"
+unit = 1
+holding_count = 512
+coil_count = 512
+discrete_count = 512
+input_count = 512
+client_tick_ms = 200
+ui_tick_ms = 10
+device = "dev/null"
+baudrate = 9600
+databits = 8
+parity = "n"
+stopbits = 1
+flow = "none"
+reg_format = ""
+
+[fkm.labels]
+
+[fkm.reg_combinations]
+
+[fkm.swap_bytes_reg]
+
+[fkm.swap_words_reg]
+
+[fkm.constants]
+
+[fkm.expressions]
+
+[__default__]
+main_mode = "tcp-client"
+tcp_port = 502
+tcp_host = "127.0.0.1"
+unit = 1
+holding_count = 512
+coil_count = 512
+discrete_count = 512
+input_count = 512
+client_tick_ms = 200
+ui_tick_ms = 10
+device = "dev/null"
+baudrate = 9600
+databits = 8
+parity = "n"
+stopbits = 1
+flow = "none"
+reg_format = "u16"
+
+[__default__.labels]
+
+[__default__.reg_combinations]
+
+[__default__.swap_bytes_reg]
+
+[__default__.swap_words_reg]
+
+[__default__.constants]
+
+[__default__.expressions]
+
 [1]
 main_mode = "rtu-monitor"
 tcp_port = 502
@@ -26,6 +88,400 @@ reg_format = ""
 
 [1.swap_words_reg]
 
+[1.constants]
+
+[1.expressions]
+
+[DTSD1352]
+main_mode = "rtu-client"
+tcp_port = 502
+tcp_host = "127.0.0.1"
+unit = 1
+holding_count = 8196
+coil_count = 0
+discrete_count = 0
+input_count = 0
+client_tick_ms = 200
+ui_tick_ms = 10
+device = "/dev/ttyUSB0"
+baudrate = 9600
+databits = 8
+parity = "n"
+stopbits = 1
+flow = "none"
+reg_format = "u16"
+
+[DTSD1352.labels]
+133 = "反向无功需量发生时间 分/时 (R)"
+20 = "当前反向总有功电能 (kWh/kvarh, x0.01)"
+137 = "B相正向有功电能 (kWh, x0.01)"
+188 = "时段表2 第9时段 起始时/第10时段费率号 (R/W)"
+1792 = "时段表3 第1时段 费率号/起始分 (R/W)"
+4353 = "上1日电能及需量块 [60-reg block read]"
+368 = "C相无功功率 (kW/kvar/kVA, signed, x0.0001)"
+182 = "时段表1 第11时段 起始时/第12时段费率号 (R/W)"
+1597 = "THIa 电流2~31次谐波 [block of 30 regs]"
+10 = "当前正向总有功电能 (kWh/kvarh, x0.01)"
+194 = "时段表2 第13时段 起始时/第14时段费率号 (R/W)"
+1800 = "时段表3 第6时段 起始分/起始时 (R/W)"
+381 = "B相功率因数 (R, PF=data*0.001, signed, x0.001)"
+406 = "上2日反向无功最大需量 (R, x0.001)"
+178 = "时段表1 第9时段 费率号/起始分 (R/W)"
+1821 = "时段表4 第6时段 起始分/起始时 (R/W)"
+101 = "B相电流 (R, I=data*CT*0.01, A, x0.01)"
+392 = "上1日正向有功最大需量 (R, x0.001)"
+562 = "A相视在功率极大值及发生时间 [composite value+time, 4 regs, raw u16]"
+593 = "C相电流极小值及发生时间 [composite value+time, 3 regs, raw u16]"
+616 = "B相无功功率极小值及发生时间 [composite value+time, 4 regs, raw u16]"
+1823 = "时段表4 第7时段 起始时/第8时段费率号 (R/W)"
+394 = "上1日反向有功最大需量 (R, x0.001)"
+79 = "时段表1 第6时段 起始分/起始时 (R/W)"
+71 = "时段表1 第1时段 费率号/起始分 (R/W, 费率1尖2峰3平4谷0无)"
+1657 = "THIc 电流2~31次谐波 [block of 30 regs]"
+1707 = "A相谐波有功功率 (R, x0.001)"
+46 = "当前正向无功平电能 (kWh/kvarh, x0.01)"
+67 = "第2时区 起始日/起始月 (R/W)"
+364 = "A相无功功率 (kW/kvar/kVA, signed, x0.0001)"
+530 = "A相有功功率极大值 (kW, signed, x0.0001)"
+399 = "发生时间 分/时 (R)"
+0 = "当前组合有功总电能 (kWh/kvarh, x0.01)"
+195 = "时段表2 第14时段 起始分/起始时 (R/W)"
+533 = "A相有功功率极大值发生时间 时/分 (R)"
+566 = "B相视在功率极大值及发生时间 [composite value+time, 4 regs, raw u16]"
+1695 = "C相基波电流 (R, x0.01)"
+1567 = "THUc 电压2~31次谐波 [block of 30 regs]"
+1808 = "时段表3 第11时段 起始时/第12时段费率号 (R/W)"
+26 = "当前反向有功平电能 (kWh/kvarh, x0.01)"
+608 = "总有功功率极小值及发生时间 [composite value+time, 4 regs, raw u16]"
+151 = "第二路通讯 校验位/停止位 (R/W, 同第一路)"
+82 = "时段表1 第8时段 起始分/起始时 (R/W)"
+524 = "B相电流极大值及发生时间 [composite value+time, 3 regs, raw u16]"
+1705 = "C相基波无功功率 (R, x0.001)"
+393 = "发生时间 分/时 (R)"
+600 = "B相有功功率极小值及发生时间 [composite value+time, 4 regs, raw u16]"
+83 = "时段表2 第1时段 费率号/起始分 (R/W)"
+590 = "B相电流极小值及发生时间 [composite value+time, 3 regs, raw u16]"
+141 = "电压变比 PT (R/W)"
+289 = "日冻结时间 (R/W, 高字节无效 低字节抄表时)"
+514 = "A相电压极大值发生时间 时/分 (R)"
+521 = "A相电流极大值及发生时间 [composite value+time, 3 regs, raw u16]"
+60 = "时间 秒/分 (R/W, 高字节=秒 低字节=分)"
+388 = "当日正向无功最大需量 (R, x0.001)"
+1504 = "THDIa 电流总畸变率 (R, %, x0.01)"
+8193 = "T2 温度 (R, x0.1, degC)"
+1696 = "A相谐波电流 (R, x0.01)"
+1816 = "时段表4 第3时段 费率号/起始分 (R/W)"
+1811 = "时段表3 第13时段 起始时/第14时段费率号 (R/W)"
+1688 = "B相基波电压 (R, x0.1)"
+1827 = "时段表4 第10时段 起始分/起始时 (R/W)"
+409 = "当前反向有功需量 (R, x0.001)"
+96 = "时段表2 第9时段 起始时 (R/W)"
+1817 = "时段表4 第3时段 起始时/第4时段费率号 (R/W)"
+558 = "总无功功率极大值及发生时间 [composite value+time, 4 regs, raw u16]"
+1807 = "时段表3 第11时段 费率号/起始分 (R/W)"
+189 = "时段表2 第10时段 起始分/起始时 (R/W)"
+1708 = "B相谐波有功功率 (R, x0.001)"
+1714 = "总谐波无功功率 (R, x0.001)"
+1833 = "时段表4 第14时段 起始分/起始时 (R/W)"
+407 = "发生时间 分/时 (R)"
+65 = "第1时区 时段表号/起始日 (R/W, 时段表号1/2)"
+88 = "时段表2 第4时段 起始分/起始时 (R/W)"
+1812 = "时段表3 第14时段 起始分/起始时 (R/W)"
+1818 = "时段表4 第4时段 起始分/起始时 (R/W)"
+18 = "当前正向有功谷电能 (kWh/kvarh, x0.01)"
+185 = "时段表1 第13时段 起始时/第14时段费率号 (R/W)"
+408 = "当前正向有功需量 (R, x0.001)"
+532 = "A相有功功率极大值发生时间 月/日 (R)"
+587 = "A相电流极小值及发生时间 [composite value+time, 3 regs, raw u16]"
+149 = "第一路通讯 校验位/停止位 (R/W, 高8位校验(0无,2偶) 低8位停止(0:1位,1:2位))"
+360 = "C相有功功率 (kW/kvar/kVA, signed, x0.0001)"
+1711 = "A相谐波无功功率 (R, x0.001)"
+1690 = "A相谐波电压 (R, x0.1)"
+22 = "当前反向有功尖电能 (kWh/kvarh, x0.01)"
+61 = "时间 时/日 (R/W, 高字节=时 低字节=日)"
+1709 = "C相谐波有功功率 (R, x0.001)"
+129 = "正向无功最大需量 (R, kvar, x0.001)"
+624 = "总无功功率极小值及发生时间 [composite value+time, 4 regs, raw u16]"
+542 = "总有功功率极大值及发生时间 [composite value+time, 4 regs, raw u16]"
+87 = "时段表2 第3时段 起始时/第4时段费率号 (R/W)"
+390 = "当日反向无功最大需量 (R, x0.001)"
+1693 = "A相基波电流 (R, x0.01)"
+402 = "上2日反向有功最大需量 (R, x0.001)"
+134 = "反向无功需量发生时间 日/月 (R)"
+1505 = "THDIb 电流总畸变率 (R, %, x0.01)"
+8192 = "T1 温度 (R, x0.1, degC)"
+378 = "总视在功率 (kW/kvar/kVA, signed, x0.0001)"
+8 = "当前组合有功谷电能 (kWh/kvarh, x0.01)"
+183 = "时段表1 第12时段 起始分/起始时 (R/W)"
+1813 = "时段表4 第1时段 费率号/起始分 (R/W)"
+186 = "时段表1 第14时段 起始分/起始时 (R/W)"
+128 = "反向有功需量发生时间 日/月 (R)"
+1704 = "B相基波无功功率 (R, x0.001)"
+385 = "发生时间 分/时 (R)"
+612 = "A相无功功率极小值及发生时间 [composite value+time, 4 regs, raw u16]"
+628 = "A相视在功率极小值及发生时间 [composite value+time, 4 regs, raw u16]"
+1820 = "时段表4 第5时段 起始时/第6时段费率号 (R/W)"
+546 = "A相无功功率极大值及发生时间 [composite value+time, 4 regs, raw u16]"
+1627 = "THIb 电流2~31次谐波 [block of 30 regs]"
+584 = "C相电压极小值及发生时间 [composite value+time, 3 regs, raw u16]"
+515 = "B相电压极大值及发生时间 [composite value+time, 3 regs, raw u16]"
+63 = "第一路通讯 通信地址/波特率 (R/W, 高8位=地址 低8位=波特率(0:1200,1:2400,2:4800,3:9600,4:19200))"
+72 = "时段表1 第1时段 起始时/第2时段费率号 (R/W)"
+125 = "正向有功需量发生时间 日/月 (R)"
+58 = "当前反向无功谷电能 (kWh/kvarh, x0.01)"
+89 = "时段表2 第5时段 费率号/起始分 (R/W)"
+81 = "时段表1 第7时段 起始时/第8时段费率号 (R/W)"
+1801 = "时段表3 第7时段 费率号/起始分 (R/W)"
+366 = "B相无功功率 (kW/kvar/kVA, signed, x0.0001)"
+86 = "时段表2 第3时段 费率号/起始分 (R/W)"
+570 = "C相视在功率极大值及发生时间 [composite value+time, 4 regs, raw u16]"
+147 = "电压不平衡度 (R, 0.1%)"
+1506 = "THDIc 电流总畸变率 (R, %, x0.01)"
+50 = "当前反向总无功电能 (kWh/kvarh, x0.01)"
+1795 = "时段表3 第3时段 费率号/起始分 (R/W)"
+121 = "C-B线电压 (R, U=data*PT*0.1, V, x0.1)"
+1796 = "时段表3 第3时段 起始时/第4时段费率号 (R/W)"
+1826 = "时段表4 第9时段 起始时/第10时段费率号 (R/W)"
+180 = "时段表1 第10时段 起始分/起始时 (R/W)"
+1698 = "C相谐波电流 (R, x0.01)"
+396 = "上1日正向无功最大需量 (R, x0.001)"
+401 = "发生时间 分/时 (R)"
+52 = "当前反向无功尖电能 (kWh/kvarh, x0.01)"
+4097 = "上1月电能及需量块 [60-reg block read]"
+1501 = "THDUa 电压总畸变率 (R, %, x0.01)"
+1804 = "时段表3 第9时段 费率号/起始分 (R/W)"
+40 = "当前正向总无功电能 (kWh/kvarh, x0.01)"
+1815 = "时段表4 第2时段 起始分/起始时 (R/W)"
+1701 = "C相基波有功功率 (R, x0.001)"
+1794 = "时段表3 第2时段 起始分/起始时 (R/W)"
+1819 = "时段表4 第5时段 费率号/起始分 (R/W)"
+76 = "时段表1 第4时段 起始分/起始时 (R/W)"
+1806 = "时段表3 第10时段 起始分/起始时 (R/W)"
+100 = "A相电流 (R, I=data*CT*0.01, A, x0.01)"
+146 = "零序电流 (R, A)"
+1832 = "时段表4 第13时段 起始时/第14时段费率号 (R/W)"
+374 = "B相视在功率 (kW/kvar/kVA, signed, x0.0001)"
+93 = "时段表2 第7时段 起始时/第8时段费率号 (R/W)"
+1692 = "C相谐波电压 (R, x0.1)"
+132 = "反向无功最大需量 (R, kvar, x0.001)"
+391 = "发生时间 分/时 (R)"
+1824 = "时段表4 第8时段 起始分/起始时 (R/W)"
+1829 = "时段表4 第11时段 起始时/第12时段费率号 (R/W)"
+124 = "正向有功需量发生时间 分/时 (R)"
+123 = "正向有功最大需量 (R, kW, x0.001)"
+1809 = "时段表3 第12时段 起始分/起始时 (R/W)"
+1822 = "时段表4 第7时段 费率号/起始分 (R/W)"
+290 = "月冻结时间 (R/W, 高字节抄表日 低字节抄表时)"
+370 = "总无功功率 (kW/kvar/kVA, signed, x0.0001)"
+387 = "发生时间 分/时 (R)"
+574 = "总视在功率极大值及发生时间 [composite value+time, 4 regs, raw u16]"
+380 = "A相功率因数 (R, PF=data*0.001, signed, x0.001)"
+42 = "当前正向无功尖电能 (kWh/kvarh, x0.01)"
+534 = "B相有功功率极大值及发生时间 [composite value+time, 4 regs, raw u16]"
+1830 = "时段表4 第12时段 起始分/起始时 (R/W)"
+98 = "B相电压 (R, U=data*PT*0.1, V, x0.1)"
+1706 = "总基波无功功率 (R, x0.001)"
+1814 = "时段表4 第1时段 起始时/第2时段费率号 (R/W)"
+1831 = "时段表4 第13时段 费率号/起始分 (R/W)"
+638 = "C相视在功率极小值及发生时间 [composite value+time, 4 regs, raw u16]"
+400 = "上2日正向有功最大需量 (R, x0.001)"
+48 = "当前正向无功谷电能 (kWh/kvarh, x0.01)"
+1702 = "总基波有功功率 (R, x0.001)"
+95 = "时段表2 第9时段 费率号/起始分 (R/W)"
+4354 = "上2日电能及需量块 [60-reg block read]"
+554 = "C相无功功率极大值及发生时间 [composite value+time, 4 regs, raw u16]"
+1691 = "B相谐波电压 (R, x0.1)"
+512 = "A相电压极大值 (R, x0.1)"
+94 = "时段表2 第8时段 起始分/起始时 (R/W)"
+12 = "当前正向有功尖电能 (kWh/kvarh, x0.01)"
+1797 = "时段表3 第4时段 起始分/起始时 (R/W)"
+1687 = "A相基波电压 (R, x0.1)"
+1802 = "时段表3 第7时段 起始时/第8时段费率号 (R/W)"
+126 = "反向有功最大需量 (R, kW, x0.001)"
+403 = "发生时间 分/时 (R)"
+1799 = "时段表3 第5时段 起始时/第6时段费率号 (R/W)"
+119 = "频率 (R, F=data*0.01, Hz, x0.01)"
+38 = "当前组合无功谷电能 (kWh/kvarh, x0.01)"
+518 = "C相电压极大值及发生时间 [composite value+time, 3 regs, raw u16]"
+376 = "C相视在功率 (kW/kvar/kVA, signed, x0.0001)"
+92 = "时段表2 第7时段 费率号/起始分 (R/W)"
+604 = "C相有功功率极小值及发生时间 [composite value+time, 4 regs, raw u16]"
+1712 = "B相谐波无功功率 (R, x0.001)"
+1798 = "时段表3 第5时段 费率号/起始分 (R/W)"
+56 = "当前反向无功平电能 (kWh/kvarh, x0.01)"
+85 = "时段表2 第2时段 起始分/起始时 (R/W)"
+62 = "时间 月/年 (R/W, 高字节=月 低字节=年)"
+191 = "时段表2 第11时段 起始时/第12时段费率号 (R/W)"
+91 = "时段表2 第6时段 起始分/起始时 (R/W)"
+74 = "时段表1 第3时段 费率号/起始分 (R/W)"
+66 = "第1时区 起始月/第2时区时段表号 (R/W)"
+1697 = "B相谐波电流 (R, x0.01)"
+34 = "当前组合无功峰电能 (kWh/kvarh, x0.01)"
+356 = "A相有功功率 (kW/kvar/kVA, signed, x0.0001)"
+397 = "发生时间 分/时 (R)"
+632 = "B相视在功率极小值及发生时间 [composite value+time, 4 regs, raw u16]"
+527 = "C相电流极大值及发生时间 [composite value+time, 3 regs, raw u16]"
+190 = "时段表2 第11时段 费率号/起始分 (R/W)"
+24 = "当前反向有功峰电能 (kWh/kvarh, x0.01)"
+1710 = "总谐波有功功率 (R, x0.001)"
+1803 = "时段表3 第8时段 起始分/起始时 (R/W)"
+404 = "上2日正向无功最大需量 (R, x0.001)"
+411 = "当前反向无功需量 (R, x0.001)"
+581 = "B相电压极小值及发生时间 [composite value+time, 3 regs, raw u16]"
+1793 = "时段表3 第1时段 起始时/第2时段费率号 (R/W)"
+383 = "总功率因数 (R, PF=data*0.001, signed, x0.001)"
+538 = "C相有功功率极大值及发生时间 [composite value+time, 4 regs, raw u16]"
+1828 = "时段表4 第11时段 费率号/起始分 (R/W)"
+77 = "时段表1 第5时段 费率号/起始分 (R/W)"
+131 = "正向无功需量发生时间 日/月 (R)"
+1825 = "时段表4 第9时段 费率号/起始分 (R/W)"
+1805 = "时段表3 第9时段 起始时/第10时段费率号 (R/W)"
+184 = "时段表1 第13时段 费率号/起始分 (R/W)"
+389 = "发生时间 分/时 (R)"
+102 = "C相电流 (R, I=data*CT*0.01, A, x0.01)"
+130 = "正向无功需量发生时间 分/时 (R)"
+143 = "DIDO状态/失压状态 (R, bitmap: b0-b2 ABC过压 b3-b5 ABC失压 b6-b8 ABC逆向 b9 DI b10 DO)"
+2 = "当前组合有功尖电能 (kWh/kvarh, x0.01)"
+1699 = "A相基波有功功率 (R, x0.001)"
+1703 = "A相基波无功功率 (R, x0.001)"
+1810 = "时段表3 第13时段 费率号/起始分 (R/W)"
+395 = "发生时间 分/时 (R)"
+4442 = "上90日电能及需量块 [60-reg block read]"
+80 = "时段表1 第7时段 费率号/起始分 (R/W)"
+84 = "时段表2 第1时段 起始时/第2时段费率号 (R/W)"
+44 = "当前正向无功峰电能 (kWh/kvarh, x0.01)"
+1507 = "THUa 电压2~31次谐波 [block of 30 regs]"
+358 = "B相有功功率 (kW/kvar/kVA, signed, x0.0001)"
+513 = "A相电压极大值发生时间 月/日 (R)"
+73 = "时段表1 第2时段 起始分/起始时 (R/W)"
+30 = "当前组合无功总电能 (kWh/kvarh, x0.01)"
+148 = "电流不平衡度 (R, 0.1%)"
+150 = "第二路通讯 通信地址/波特率 (R/W, 同第一路)"
+410 = "当前正向无功需量 (R, x0.001)"
+192 = "时段表2 第12时段 起始分/起始时 (R/W)"
+1502 = "THDUb 电压总畸变率 (R, %, x0.01)"
+179 = "时段表1 第9时段 起始时/第10时段费率号 (R/W)"
+32 = "当前组合无功尖电能 (kWh/kvarh, x0.01)"
+122 = "A-C线电压 (R, U=data*PT*0.1, V, x0.1)"
+382 = "C相功率因数 (R, PF=data*0.001, signed, x0.001)"
+550 = "B相无功功率极大值及发生时间 [composite value+time, 4 regs, raw u16]"
+54 = "当前反向无功峰电能 (kWh/kvarh, x0.01)"
+75 = "时段表1 第3时段 起始时/第4时段费率号 (R/W)"
+14 = "当前正向有功峰电能 (kWh/kvarh, x0.01)"
+99 = "C相电压 (R, U=data*PT*0.1, V, x0.1)"
+362 = "总有功功率 (kW/kvar/kVA, signed, x0.0001)"
+135 = "A相正向有功电能 (kWh, x0.01)"
+1537 = "THUb 电压2~31次谐波 [block of 30 regs]"
+1694 = "B相基波电流 (R, x0.01)"
+28 = "当前反向有功谷电能 (kWh/kvarh, x0.01)"
+144 = "保留 (R)"
+1503 = "THDUc 电压总畸变率 (R, %, x0.01)"
+181 = "时段表1 第11时段 费率号/起始分 (R/W)"
+127 = "反向有功需量发生时间 分/时 (R)"
+145 = "运行状态1(高8位)/运行状态2(低8位) (R/W)"
+193 = "时段表2 第13时段 费率号/起始分 (R/W)"
+578 = "A相电压极小值及发生时间 [composite value+time, 3 regs, raw u16]"
+6 = "当前组合有功平电能 (kWh/kvarh, x0.01)"
+78 = "时段表1 第5时段 起始时/第6时段费率号 (R/W)"
+1713 = "C相谐波无功功率 (R, x0.001)"
+4 = "当前组合有功峰电能 (kWh/kvarh, x0.01)"
+1689 = "C相基波电压 (R, x0.1)"
+69 = "第3时区 起始月/第4时区时段表号 (R/W)"
+142 = "电流变比 CT (R/W)"
+120 = "A-B线电压 (R, U=data*PT*0.1, V, x0.1)"
+1700 = "B相基波有功功率 (R, x0.001)"
+64 = "脉冲常数 (R, imp/kWh)"
+596 = "A相有功功率极小值及发生时间 [composite value+time, 4 regs, raw u16]"
+187 = "时段表2 第9时段 费率号/起始分 (R/W)"
+139 = "C相正向有功电能 (kWh, x0.01)"
+16 = "当前正向有功平电能 (kWh/kvarh, x0.01)"
+36 = "当前组合无功平电能 (kWh/kvarh, x0.01)"
+384 = "当日正向有功最大需量 (R, x0.001)"
+398 = "上1日反向无功最大需量 (R, x0.001)"
+68 = "第3时区 时段表号/起始日 (R/W)"
+90 = "时段表2 第5时段 起始时/第6时段费率号 (R/W)"
+640 = "总视在功率极小值及发生时间 [composite value+time, 4 regs, raw u16]"
+8194 = "T3 温度 (R, x0.1, degC)"
+405 = "发生时间 分/时 (R)"
+386 = "当日反向有功最大需量 (R, x0.001)"
+97 = "A相电压 (R, U=data*PT*0.1, V, x0.1)"
+620 = "C相无功功率极小值及发生时间 [composite value+time, 4 regs, raw u16]"
+4098 = "上2月电能及需量块 [60-reg block read]"
+70 = "第4时区 起始日/起始月 (R/W)"
+372 = "A相视在功率 (kW/kvar/kVA, signed, x0.0001)"
+
+[DTSD1352.reg_combinations]
+24 = "u32"
+372 = "i32"
+362 = "i32"
+28 = "u32"
+38 = "u32"
+368 = "i32"
+50 = "u32"
+36 = "u32"
+370 = "i32"
+32 = "u32"
+26 = "u32"
+4 = "u32"
+0 = "u32"
+58 = "u32"
+10 = "u32"
+360 = "i32"
+376 = "i32"
+8 = "u32"
+139 = "u32"
+378 = "i32"
+358 = "i32"
+364 = "i32"
+135 = "u32"
+137 = "u32"
+374 = "i32"
+22 = "u32"
+30 = "u32"
+366 = "i32"
+44 = "u32"
+42 = "u32"
+52 = "u32"
+6 = "u32"
+20 = "u32"
+48 = "u32"
+46 = "u32"
+16 = "u32"
+530 = "i32"
+2 = "u32"
+34 = "u32"
+14 = "u32"
+12 = "u32"
+18 = "u32"
+356 = "i32"
+40 = "u32"
+54 = "u32"
+56 = "u32"
+
+[DTSD1352.swap_bytes_reg]
+
+[DTSD1352.swap_words_reg]
+
+[DTSD1352.constants]
+CT = 1.0
+PWR_SCALE = 0.0001
+FREQ_SCALE = 0.01
+CURR_SCALE = 0.01
+VOLT_SCALE = 0.1
+PT = 1.0
+NEED_SCALE = 0.001
+
+[DTSD1352.expressions]
+383 = "reg[383] * 0.001"
+97 = "reg[97] * PT * VOLT_SCALE"
+362 = "reg[362] * PWR_SCALE"
+100 = "reg[100] * CT * CURR_SCALE"
+98 = "reg[98] * PT * VOLT_SCALE"
+99 = "reg[99] * PT * VOLT_SCALE"
+102 = "reg[102] * CT * CURR_SCALE"
+101 = "reg[101] * CT * CURR_SCALE"
+119 = "reg[119] * FREQ_SCALE"
+
 [testss]
 main_mode = "tcp-client"
 tcp_port = 502
@@ -53,16 +509,51 @@ reg_format = "u16"
 
 [testss.swap_words_reg]
 
-["hahaha 你是谁啊"]
-main_mode = "rtu-client"
+[testss.constants]
+
+[testss.expressions]
+
+[tcp-master]
+main_mode = "ts"
+tcp_port = 10688
+tcp_host = "127.0.0.1"
+unit = 1
+holding_count = 512
+coil_count = 512
+discrete_count = 512
+input_count = 512
+client_tick_ms = 200
+ui_tick_ms = 10
+device = "dev/null"
+baudrate = 9600
+databits = 8
+parity = "n"
+stopbits = 1
+flow = "none"
+reg_format = ""
+
+[tcp-master.labels]
+
+[tcp-master.reg_combinations]
+
+[tcp-master.swap_bytes_reg]
+
+[tcp-master.swap_words_reg]
+
+[tcp-master.constants]
+
+[tcp-master.expressions]
+
+[my-monitor]
+main_mode = "tcp-monitor"
 tcp_port = 502
 tcp_host = "127.0.0.1"
 unit = 1
-holding_count = 512
-coil_count = 512
-discrete_count = 512
-input_count = 512
-client_tick_ms = 200
+holding_count = 64
+coil_count = 64
+discrete_count = 64
+input_count = 64
+client_tick_ms = 500
 ui_tick_ms = 10
 device = "dev/null"
 baudrate = 9600
@@ -72,44 +563,17 @@ stopbits = 1
 flow = "none"
 reg_format = ""
 
-["hahaha 你是谁啊".labels]
+[my-monitor.labels]
 
-["hahaha 你是谁啊".reg_combinations]
+[my-monitor.reg_combinations]
 
-["hahaha 你是谁啊".swap_bytes_reg]
+[my-monitor.swap_bytes_reg]
 
-["hahaha 你是谁啊".swap_words_reg]
+[my-monitor.swap_words_reg]
 
-[3030]
-main_mode = "tcp-client"
-tcp_port = 10699
-tcp_host = "127.0.0.1"
-unit = 1
-holding_count = 512
-coil_count = 512
-discrete_count = 512
-input_count = 512
-client_tick_ms = 200
-ui_tick_ms = 10
-device = "dev/null"
-baudrate = 9600
-databits = 8
-parity = "n"
-stopbits = 1
-flow = "none"
-reg_format = ""
+[my-monitor.constants]
 
-[3030.labels]
-
-[3030.reg_combinations]
-10 = "i16"
-12 = "i16"
-14 = "hex"
-7 = "i16"
-
-[3030.swap_bytes_reg]
-
-[3030.swap_words_reg]
+[my-monitor.expressions]
 
 [m]
 main_mode = "tcp-client"
@@ -135,12 +599,16 @@ reg_format = ""
 [m.reg_combinations]
 10 = "i16"
 12 = "i16"
-7 = "i16"
 14 = "hex"
+7 = "i16"
 
 [m.swap_bytes_reg]
 
 [m.swap_words_reg]
+
+[m.constants]
+
+[m.expressions]
 
 [tcp-client]
 main_mode = "tcp-client"
@@ -170,18 +638,22 @@ reg_format = ""
 
 [tcp-client.swap_words_reg]
 
-[v317-eth]
-main_mode = "tcp-client"
+[tcp-client.constants]
+
+[tcp-client.expressions]
+
+[KKDES_B21C]
+main_mode = "rtu-client"
 tcp_port = 502
-tcp_host = "172.16.6.73"
+tcp_host = "127.0.0.1"
 unit = 1
-holding_count = 512
-coil_count = 512
-discrete_count = 512
-input_count = 512
-client_tick_ms = 200
+holding_count = 18696
+coil_count = 0
+discrete_count = 0
+input_count = 0
+client_tick_ms = 300
 ui_tick_ms = 10
-device = "dev/null"
+device = "/dev/ttyUSB0"
 baudrate = 9600
 databits = 8
 parity = "n"
@@ -189,13 +661,102 @@ stopbits = 1
 flow = "none"
 reg_format = "u16"
 
-[v317-eth.labels]
+[KKDES_B21C.labels]
+16430 = "功率因数C (0.001, x0.001, 有符号, -1..1)"
+16400 = "相电流C (0.001A, x0.001)"
+16386 = "相电压B (0.1V, x0.1)"
+18432 = "接线方式 (0=三相四线,1=三相三线, 无小数点)"
+18443 = "开关量输出 (R, bitmap: bit0=报警1动作 bit1=报警2动作, 1=动作)"
+16390 = "线电压AB (0.1V, x0.1)"
+16384 = "相电压A (0.1V, x0.1)"
+16388 = "相电压C (0.1V, x0.1)"
+16408 = "总有功功率 (0.1W, x0.1, 有符号)"
+16398 = "相电流B (0.001A, x0.001)"
+16412 = "无功功率B (0.1var, x0.1, 有符号)"
+16418 = "视在功率A (0.1VA, x0.1, 有符号)"
+16420 = "视在功率B (0.1VA, x0.1, 有符号)"
+16426 = "功率因数A (0.001, x0.001, 有符号, -1..1)"
+16414 = "无功功率C (0.1var, x0.1, 有符号)"
+16434 = "频率 (0.01Hz, x0.01)"
+16392 = "线电压BC (0.1V, x0.1)"
+16446 = "负向无功电度 (0.01kvarh, x0.01)"
+18436 = "电流变比CT2 (0.1A, R/W)"
+18439 = "数据格式1 (校验/停止位, R/W)"
+16440 = "正向有功电度 (0.01kWh, x0.01)"
+18441 = "波特率2 (同上, R/W)"
+16410 = "无功功率A (0.1var, x0.1, 有符号)"
+16428 = "功率因数B (0.001, x0.001, 有符号, -1..1)"
+18440 = "通信地址2 (1..247, R/W)"
+18688 = "第1路报警方式 (R/W)"
+18689 = "第1路报警单位 (0=1,1=K,2=M, R/W)"
+16422 = "视在功率C (0.1VA, x0.1, 有符号)"
+16436 = "有功电度 (0.01kWh, x0.01)"
+18442 = "数据格式2 (校验/停止位, R/W)"
+16394 = "线电压CA (0.1V, x0.1)"
+16416 = "总无功功率 (0.1var, x0.1, 有符号)"
+18445 = "遥控输入 (R/W, bitmap: bit0=遥控1 bit1=遥控2, 1=接通)"
+18690 = "第1路报警值 (0.1, R/W)"
+16432 = "总功率因数 (0.001, x0.001, 有符号, -1..1)"
+16404 = "有功功率B (0.1W, x0.1, 有符号)"
+18691 = "第1路回差值 (0.1, R/W)"
+16444 = "正向无功电度 (0.01kvarh, x0.01)"
+18437 = "通信地址1 (1..247, R/W)"
+18694 = "第1路切除延时 (0.1s, R/W)"
+18438 = "波特率1 (0=1200,1=2400,2=4800,3=9600,4=19200, R/W)"
+16402 = "有功功率A (0.1W, x0.1, 有符号)"
+16442 = "负向有功电度 (0.01kWh, x0.01)"
+16396 = "相电流A (0.001A, x0.001)"
+16406 = "有功功率C (0.1W, x0.1, 有符号)"
+18434 = "电压变比PT2 (0.1V, R/W)"
+16424 = "总视在功率 (0.1VA, x0.1, 有符号)"
+16438 = "无功电度 (0.01kvarh, x0.01)"
+18692 = "第1路报警输出方式 (R, 无小数点)"
+18444 = "开关量输入 (R, bitmap: bit0..3=DI1..DI4, 1=接通)"
+18435 = "电流变比CT1 (1A, R/W)"
+18693 = "第1路动作延时 (0.1s, R/W)"
+18433 = "电压变比PT1 (0.1kV, R/W)"
 
-[v317-eth.reg_combinations]
+[KKDES_B21C.reg_combinations]
+16432 = "i32"
+16410 = "i32"
+16422 = "i32"
+16424 = "i32"
+16438 = "i32"
+16428 = "i32"
+16412 = "i32"
+16392 = "i32"
+16400 = "i32"
+16416 = "i32"
+16396 = "i32"
+16394 = "i32"
+16436 = "i32"
+16402 = "i32"
+16418 = "i32"
+16440 = "i32"
+16388 = "i32"
+16390 = "i32"
+16406 = "i32"
+16446 = "i32"
+16430 = "i32"
+16398 = "i32"
+16444 = "i32"
+16420 = "i32"
+16386 = "i32"
+16442 = "i32"
+16384 = "i32"
+16408 = "i32"
+16426 = "i32"
+16404 = "i32"
+16414 = "i32"
+16434 = "i32"
 
-[v317-eth.swap_bytes_reg]
+[KKDES_B21C.swap_bytes_reg]
 
-[v317-eth.swap_words_reg]
+[KKDES_B21C.swap_words_reg]
+
+[KKDES_B21C.constants]
+
+[KKDES_B21C.expressions]
 
 [hello]
 main_mode = "tcp-client"
@@ -224,62 +785,492 @@ reg_format = ""
 
 [hello.swap_words_reg]
 
-[__default__]
+[hello.constants]
+
+[hello.expressions]
+
+[ESS_BMS]
 main_mode = "tcp-client"
-tcp_port = 502
-tcp_host = "127.0.0.1"
+tcp_port = 520
+tcp_host = "172.16.100.97"
 unit = 1
-holding_count = 512
-coil_count = 512
-discrete_count = 512
-input_count = 512
+holding_count = 318
+coil_count = 0
+discrete_count = 0
+input_count = 0
 client_tick_ms = 200
 ui_tick_ms = 10
-device = "dev/null"
-baudrate = 9600
+device = "/dev/ttyUSB0"
+baudrate = 115200
 databits = 8
 parity = "n"
 stopbits = 1
 flow = "none"
 reg_format = "u16"
 
-[__default__.labels]
+[ESS_BMS.labels]
+207 = "B相电压 (V)"
+52 = "启动/停机命令 (0=off,1=on)"
+253 = "备用"
+114 = "动力电池组详细电量低位 (mAh)"
+202 = "继电器状态反馈字1"
+256 = "电流有效值 (A)"
+27 = "Reserved"
+91 = "充电电流 (A)"
+93 = "放电高压目标电压 (V)"
+48 = "Reserved"
+143 = "B相无功功率高字节 (kVar)"
+217 = "C相正向有功电能低字节"
+128 = "B相正向有功电能低字节"
+226 = "总有功功率高字节 (kW)"
+38 = "Reserved"
+44 = "Reserved"
+5 = "系统运行模式(无）"
+222 = "B相有功功率高字节 (kW)"
+261 = "当前正向总有功电能低字节 (Wh)"
+290 = "自动放电1停止分钟"
+75 = "备用 (Reserved)"
+316 = "合同号-当日编号"
+263 = "当前反向总有功电能低字节 (Wh)"
+275 = "保留 (Reserved)"
+14 = "当前-年"
+172 = "备用"
+287 = "自动放电1启动小时"
+168 = "负载支路1电压 (V)"
+286 = "自动充电2停止分钟"
+4 = "系统控制模式 (1=auto,2=manual)"
+68 = "设置的运行状态"
+254 = "电压有效值 (v)"
+101 = "保留 (Reserved)"
+169 = "负载支路1电流 (A)"
+87 = "运行状态 (0=stop,2=discharge,3=charge)"
+155 = "总功率因数高字节"
+295 = "开启削峰填谷 (1=enable,0=disable)"
+221 = "A相有功功率低字节"
+274 = "停止分钟"
+178 = "AC/DC直流端 (0=open,1=closed)"
+307 = "储能电压限制 (V)"
+54 = "Reserved"
+85 = "保护标志位"
+8 = "系统运行状态 (1=stop,2=run,3=fault)"
+159 = "备用"
+149 = "当前正向有功电能高字节 (kWh)"
+231 = "B相无功功率低字节"
+156 = "总功率因数低字节"
+310 = "紧急充电起始电压 (V)"
+115 = "动力电池组详细电量高位"
+233 = "C相无功功率低字节"
+84 = "低压端电流 (A)"
+244 = "电流有效值 (A)"
+86 = "停止标志"
+245 = "电流指数位"
+154 = "总视在功率低字节"
+167 = "备用"
+273 = "启动分钟"
+147 = "总无功功率高字节 (kVar)"
+215 = "B相正向有功电能低字节"
+262 = "当前反向总有功电能高字节 (Wh)"
+83 = "高压端电流 (A)"
+148 = "总无功功率低字节"
+103 = "动力电池组SOC (%)"
+138 = "C相有功功率低字节"
+131 = "电压变比PT"
+166 = "备用"
+298 = "开启余电自用 (1=enable,0=disable)"
+136 = "B相有功功率低字节"
+13 = "时间同步-下载同步 (1=download,0=no)"
+76 = "备用 (Reserved)"
+294 = "自动放电2停止分钟"
+36 = "Reserved"
+124 = "C相电流 (A)"
+225 = "C相有功功率低字节"
+77 = "备用 (Reserved)"
+249 = "当前正向总有功电能低字节 (Wh)"
+19 = "主自动模式(暂无） (1=start,2=stop)"
+126 = "A相正向有功电能低字节"
+151 = "当前反向有功电能高字节 (kWh)"
+210 = "B相电流 (A)"
+56 = "直流电流 (A)"
+102 = "动力电池组最高故障"
+139 = "总有功功率高字节 (kW)"
+61 = "高压端电压 (V)"
+49 = "系统无功功率 (KW)"
+212 = "A相正向有功电能高字节 (kWh)"
+3 = "系统故障复位 (1=reset)"
+125 = "A相正向有功电能高字节 (kWh)"
+21 = "主自动时间窗口-左启动/右停止分钟"
+69 = "充电模式选择 (0=stop,1=supercap,2=battery,4=PV-MPPT)"
+74 = "电池充电停止电流 (A)"
+78 = "备用 (Reserved)"
+153 = "总视在功率高字节 (kVA)"
+135 = "B相有功功率高字节 (kW)"
+10 = "时间同步-月"
+45 = "W相电流 (A)"
+82 = "低压端电压 (V)"
+31 = "Reserved"
+97 = "备用 (Reserved)"
+174 = "备用"
+189 = "备用"
+96 = "备用 (Reserved)"
+191 = "备用"
+265 = "备用"
+311 = "设备号"
+170 = "负载支路1功率 (kW)"
+73 = "放电高压目标电压 (V)"
+213 = "A相正向有功电能低字节"
+95 = "备用 (Reserved)"
+235 = "总无功功率低字节"
+62 = "低压端电压 (V)"
+17 = "当前-分钟加秒"
+92 = "放电电流 (A)"
+279 = "自动充电1启动小时"
+90 = "开机控制 (6=on)"
+37 = "V相电压 (v)"
+309 = "放电截至电压 (V)"
+67 = "运行状态"
+70 = "开机控制 (6=on)"
+72 = "放电电流 (A)"
+26 = "Reserved"
+282 = "自动充电1停止分钟"
+2 = "系统警告"
+65 = "保护标志位"
+25 = "Reserved"
+106 = "动力电池组次级故障"
+205 = "备用"
+80 = "温度 (℃)"
+230 = "B相无功功率高字节 (kVar)"
+173 = "备用"
+6 = "系统离并网模式(无） (1=grid-tied,2=off-grid)"
+223 = "B相有功功率低字节"
+258 = "功率有效值 (W)"
+176 = "备用"
+283 = "自动充电2启动小时"
+182 = "储能DC/DC高压端 (0=open,1=closed)"
+220 = "A相有功功率高字节 (kW)"
+269 = "放电高压目标电压"
+242 = "电压有效值 (v)"
+257 = "电流指数位"
+304 = "停止充电电流阈值 (A)"
+211 = "C相电流 (A)"
+243 = "电压指数位"
+28 = "Reserved"
+100 = "动力电池组总电压 (V)"
+179 = "AC/DC交流端 (0=open,1=closed)"
+152 = "当前反向有功电能低字节"
+140 = "总有功功率低字节"
+277 = "主自动模式 (1=start,2=stop)"
+271 = "启动小时"
+280 = "自动充电1启动分钟"
+34 = "Reserved"
+180 = "光伏DC/DC高压端 (0=open,1=closed)"
+116 = "动力电池组次级故障"
+112 = "动力电池组最高故障"
+239 = "当前反向总有功电能低字节"
+232 = "C相无功功率高字节 (kVar)"
+0 = "保留"
+171 = "备用"
+313 = "合同号-年"
+57 = "Reserved"
+129 = "C相正向有功电能高字节 (kWh)"
+219 = "电流变比CT"
+270 = "手动模式 (0=stop,2=discharge,3=abort)"
+108 = "动力电池组运行状态"
+241 = "备用"
+144 = "B相无功功率低字节"
+63 = "高压端电流 (A)"
+150 = "当前正向有功电能低字节"
+288 = "自动放电1启动分钟"
+216 = "C相正向有功电能高字节 (kWh)"
+162 = "母线总绝缘阻值 (kΩ)"
+79 = "备用 (Reserved)"
+94 = "电池充电停止电流 (A)"
+237 = "当前正向总有功电能低字节"
+104 = "动力电池组详细电量低位 (mAh)"
+193 = "备用"
+165 = "备用"
+247 = "功率指数位"
+35 = "U相电压 (v)"
+133 = "A相有功功率高字节 (kW)"
+81 = "高压端电压 (V)"
+209 = "A相电流 (A)"
+278 = "手动模式 (0=stop,1=charge,2=discharge,3=abort)"
+88 = "设置的运行状态"
+29 = "Reserved"
+229 = "A相无功功率低字节"
+15 = "当前-月"
+187 = "故障指示灯 (0=open,1=closed)"
+18 = "步数 (step; 0=idle)"
+218 = "电压变比PT"
+121 = "C相电压 (V)"
+164 = "母线负对地电阻"
+188 = "备用"
+195 = "备用"
+175 = "备用"
+297 = "开启峰时放电 (1=enable,0=disable)"
+39 = "W相电压 (v)"
+53 = "Reserved"
+59 = "备用 (Reserved)"
+71 = "充电电流 (A)"
+306 = "储能电流限制 (A)"
+251 = "当前反向总有功电能低字节 (Wh)"
+120 = "B相电压 (V)"
+252 = "备用"
+43 = "V相电流 (A)"
+250 = "当前反向总有功电能高字节 (Wh)"
+197 = "备用"
+184 = "输出负载回路一 (0=open,1=closed)"
+23 = "直流母线电压上限 (V)"
+276 = "步数"
+47 = "系统有功功率 (KW)"
+303 = "充电电流-谷时充电 (A)"
+157 = "备用"
+300 = "起始充电电流 (A)"
+123 = "B相电流 (A)"
+98 = "备用 (Reserved)"
+208 = "C相电压 (V)"
+236 = "当前正向总有功电能高字节 (kWh)"
+141 = "A相无功功率高字节 (kVar)"
+260 = "当前正向总有功电能高字节 (Wh)"
+315 = "合同号-日"
+299 = "起始放电电流 (A)"
+267 = "主自动模式 (1=start,2=stop)"
+22 = "手动模式 (1=start,2=stop,3=abort)"
+142 = "A相无功功率低字节"
+145 = "C相无功功率高字节 (kVar)"
+227 = "总有功功率低字节"
+186 = "运行指示灯 (0=open,1=closed)"
+111 = "保留 (Reserved)"
+296 = "开启谷时充电 (1=enable,0=disable)"
+302 = "充电电流-正常补电 (A)"
+305 = "储能功率限制 (W)"
+194 = "备用"
+20 = "主自动时间窗口-左启动/右停止小时"
+291 = "自动放电2启动小时"
+314 = "合同号-月"
+46 = "Reserved"
+181 = "光伏DC/DC低压端 (0=open,1=closed)"
+119 = "A相电压 (V)"
+130 = "C相正向有功电能低字节"
+16 = "当前-日加小时"
+203 = "继电器状态反馈字2"
+40 = "Reserved"
+198 = "备用"
+41 = "U相电流 (A)"
+55 = "故障清除命令 (1=clear)"
+9 = "时间同步-年"
+224 = "C相有功功率高字节 (kW)"
+160 = "母线电压"
+248 = "当前正向总有功电能高字节 (Wh)"
+199 = "备用"
+105 = "动力电池组详细电量高位"
+268 = "起始放电电流"
+246 = "功率有效值 (W)"
+240 = "备用"
+272 = "停止小时"
+66 = "停止标志"
+204 = "备用"
+24 = "直流母线电压下限 (V)"
+285 = "自动充电2停止小时"
+109 = "动力电池组当前电流 (A)"
+163 = "母线正对地电阻 (kΩ)"
+183 = "储能DC/DC低压端 (0=open,1=closed)"
+255 = "电压指数位"
+264 = "备用"
+89 = "充电模式选择 (0=stop,1=supercap,2=battery,3=custom)"
+259 = "功率指数位"
+281 = "自动充电1停止小时"
+289 = "自动放电1停止小时"
+51 = "Reserved"
+238 = "当前反向总有功电能高字节 (kWh)"
+7 = "系统启停 (1=stop,2=start)"
+58 = "备用 (Reserved)"
+292 = "自动放电2启动分钟"
+107 = "动力电池组最低级故障"
+12 = "时间同步-分钟加秒"
+301 = "充电电流-应急补电 (A)"
+190 = "备用"
+137 = "C相有功功率高字节 (kW)"
+60 = "温度 (℃)"
+127 = "B相正向有功电能高字节 (kWh)"
+158 = "备用"
+293 = "自动放电2停止小时"
+30 = "Reserved"
+32 = "设备状态 (5=stop,6=fault,10=softstart,11=CV,12=CC,13=standby,14=offgrid,16=AC-P,17=AC-I,18=AC-R)"
+200 = "备用"
+42 = "Reserved"
+11 = "时间同步-日加小时"
+99 = "动力电池组当前电流 (A)"
+266 = "步数 (step;0=idle)"
+1 = "系统故障"
+118 = "动力电池组运行状态"
+146 = "C相无功功率低字节"
+228 = "A相无功功率高字节 (kVar)"
+284 = "自动充电2启动分钟"
+185 = "输出负载回路二 (0=open,1=closed)"
+113 = "动力电池组SOC (%)"
+110 = "动力电池组总电压 (V)"
+134 = "A相有功功率低字节"
+177 = "备用"
+201 = "备用"
+214 = "B相正向有功电能高字节 (kWh)"
+308 = "充电截至电压 (V)"
+317 = "心跳"
+234 = "总无功功率高字节 (kVar)"
+33 = "直流电压 (v)"
+64 = "低压端电流 (A)"
+132 = "电流变比CT"
+117 = "动力电池组最低级故障"
+192 = "备用"
+161 = "绝缘检测模块系统运行状态 (0=normal,1=test,2=fault,3=trip,4=cal)"
+196 = "备用"
+122 = "A相电流 (A)"
+312 = "Reserved (设备号 UINT32 upper word)"
+206 = "A相电压 (V)"
+50 = "Reserved"
 
-[__default__.reg_combinations]
+[ESS_BMS.reg_combinations]
+230 = "i16"
+168 = "i16"
+137 = "i16"
+45 = "i16"
+130 = "i16"
+145 = "i16"
+213 = "i16"
+223 = "i16"
+226 = "i16"
+276 = "i16"
+122 = "i16"
+215 = "i16"
+33 = "i16"
+41 = "i16"
+52 = "i16"
+55 = "i16"
+56 = "i16"
+231 = "i16"
+138 = "i16"
+139 = "i16"
+146 = "i16"
+147 = "i16"
+220 = "i16"
+222 = "i16"
+133 = "i16"
+39 = "i16"
+135 = "i16"
+224 = "i16"
+128 = "i16"
+217 = "i16"
+18 = "i16"
+109 = "i16"
+127 = "i16"
+142 = "i16"
+232 = "i16"
+129 = "i16"
+134 = "i16"
+43 = "i16"
+136 = "i16"
+233 = "i16"
+225 = "i16"
+125 = "i16"
+234 = "i16"
+227 = "i16"
+235 = "i16"
+110 = "i16"
+126 = "i16"
+214 = "i16"
+100 = "i16"
+141 = "i16"
+221 = "i16"
+229 = "i16"
+170 = "i16"
+212 = "i16"
+124 = "i16"
+216 = "i16"
+311 = "u32"
+35 = "i16"
+47 = "i16"
+123 = "i16"
+211 = "i16"
+49 = "i16"
+99 = "i16"
+169 = "i16"
+140 = "i16"
+144 = "i16"
+148 = "i16"
+37 = "i16"
+209 = "i16"
+228 = "i16"
+143 = "i16"
+210 = "i16"
+266 = "i16"
 
-[__default__.swap_bytes_reg]
+[ESS_BMS.swap_bytes_reg]
 
-[__default__.swap_words_reg]
+[ESS_BMS.swap_words_reg]
 
-[fkm]
-main_mode = "tcp-client"
-tcp_port = 10699
-tcp_host = "127.0.0.1"
-unit = 1
-holding_count = 512
-coil_count = 512
-discrete_count = 512
-input_count = 512
-client_tick_ms = 200
-ui_tick_ms = 10
-device = "dev/null"
-baudrate = 9600
-databits = 8
-parity = "n"
-stopbits = 1
-flow = "none"
-reg_format = ""
+[ESS_BMS.constants]
+PT = 1.0
+CT = 30.0
 
-[fkm.labels]
+[ESS_BMS.expressions]
+169 = "reg[169] * 0.1"
+236 = "reg[236] * 0.01 * CT"
+162 = "reg[162] * 0.1"
+213 = "reg[213] * 0.01 * CT"
+214 = "reg[214] * 0.01 * CT"
+256 = "reg[256] * 0.1"
+47 = "reg[47] * 0.1"
+244 = "reg[244] * 0.1"
+33 = "reg[33] * 0.1"
+56 = "reg[56] * 0.1"
+62 = "reg[62] * 0.1"
+210 = "reg[210] * 0.01 * CT"
+93 = "reg[93] * 0.1"
+73 = "reg[73] * 0.1"
+74 = "reg[74] * 0.01"
+220 = "reg[220] * 0.03"
+49 = "reg[49] * 0.1"
+80 = "reg[80] * 0.01"
+209 = "reg[209] * 0.01 * CT"
+82 = "reg[82] * 0.1"
+41 = "reg[41] * 0.1"
+110 = "reg[110] * 0.1"
+99 = "reg[99] * 0.1"
+109 = "reg[109] * 0.1"
+211 = "reg[211] * 0.01 * CT"
+163 = "reg[163] * 0.1"
+215 = "reg[215] * 0.01 * CT"
+45 = "reg[45] * 0.1"
+242 = "reg[242] * 0.1"
+217 = "reg[217] * 0.01 * CT"
+238 = "reg[238] * 0.01 * CT"
+61 = "reg[61] * 0.1"
+35 = "reg[35] * 0.1"
+37 = "reg[37] * 0.1"
+206 = "reg[206] * 0.1"
+39 = "reg[39] * 0.1"
+64 = "reg[64] * 0.01"
+84 = "reg[84] * 0.01"
+94 = "reg[94] * 0.01"
+160 = "reg[160] * 0.1"
+168 = "reg[168] * 0.1"
+100 = "reg[100] * 0.1"
+237 = "reg[237] * 0.01 * CT"
+216 = "reg[216] * 0.01 * CT"
+212 = "reg[212] * 0.01 * CT"
+239 = "reg[239] * 0.01 * CT"
+254 = "reg[254] * 0.1"
+43 = "reg[43] * 0.1"
+170 = "reg[170] * 0.1"
+60 = "reg[60] * 0.01"
+63 = "reg[63] * 0.01"
+81 = "reg[81] * 0.1"
+83 = "reg[83] * 0.01"
+207 = "reg[207] * 0.1"
+208 = "reg[208] * 0.1"
+164 = "reg[164] * 0.1"
 
-[fkm.reg_combinations]
-
-[fkm.swap_bytes_reg]
-
-[fkm.swap_words_reg]
-
-[test]
-main_mode = "tcp-client"
+["hahaha 你是谁啊"]
+main_mode = "rtu-client"
 tcp_port = 502
 tcp_host = "127.0.0.1"
 unit = 1
@@ -297,67 +1288,17 @@ stopbits = 1
 flow = "none"
 reg_format = ""
 
-[test.labels]
+["hahaha 你是谁啊".labels]
 
-[test.reg_combinations]
+["hahaha 你是谁啊".reg_combinations]
 
-[test.swap_bytes_reg]
+["hahaha 你是谁啊".swap_bytes_reg]
 
-[test.swap_words_reg]
+["hahaha 你是谁啊".swap_words_reg]
 
-[my-monitor]
-main_mode = "tcp-monitor"
-tcp_port = 502
-tcp_host = "127.0.0.1"
-unit = 1
-holding_count = 64
-coil_count = 64
-discrete_count = 64
-input_count = 64
-client_tick_ms = 500
-ui_tick_ms = 10
-device = "dev/null"
-baudrate = 9600
-databits = 8
-parity = "n"
-stopbits = 1
-flow = "none"
-reg_format = ""
+["hahaha 你是谁啊".constants]
 
-[my-monitor.labels]
-
-[my-monitor.reg_combinations]
-
-[my-monitor.swap_bytes_reg]
-
-[my-monitor.swap_words_reg]
-
-[tcp-master]
-main_mode = "ts"
-tcp_port = 10688
-tcp_host = "127.0.0.1"
-unit = 1
-holding_count = 512
-coil_count = 512
-discrete_count = 512
-input_count = 512
-client_tick_ms = 200
-ui_tick_ms = 10
-device = "dev/null"
-baudrate = 9600
-databits = 8
-parity = "n"
-stopbits = 1
-flow = "none"
-reg_format = ""
-
-[tcp-master.labels]
-
-[tcp-master.reg_combinations]
-
-[tcp-master.swap_bytes_reg]
-
-[tcp-master.swap_words_reg]
+["hahaha 你是谁啊".expressions]
 
 [tcp-server]
 main_mode = "tcp-server"
@@ -386,6 +1327,72 @@ reg_format = ""
 
 [tcp-server.swap_words_reg]
 
+[tcp-server.constants]
+
+[tcp-server.expressions]
+
+[test]
+main_mode = "tcp-client"
+tcp_port = 502
+tcp_host = "127.0.0.1"
+unit = 1
+holding_count = 512
+coil_count = 512
+discrete_count = 512
+input_count = 512
+client_tick_ms = 200
+ui_tick_ms = 10
+device = "dev/null"
+baudrate = 9600
+databits = 8
+parity = "n"
+stopbits = 1
+flow = "none"
+reg_format = ""
+
+[test.labels]
+
+[test.reg_combinations]
+
+[test.swap_bytes_reg]
+
+[test.swap_words_reg]
+
+[test.constants]
+
+[test.expressions]
+
+[v317-eth]
+main_mode = "tcp-client"
+tcp_port = 502
+tcp_host = "172.16.6.73"
+unit = 1
+holding_count = 512
+coil_count = 512
+discrete_count = 512
+input_count = 512
+client_tick_ms = 200
+ui_tick_ms = 10
+device = "dev/null"
+baudrate = 9600
+databits = 8
+parity = "n"
+stopbits = 1
+flow = "none"
+reg_format = "u16"
+
+[v317-eth.labels]
+
+[v317-eth.reg_combinations]
+
+[v317-eth.swap_bytes_reg]
+
+[v317-eth.swap_words_reg]
+
+[v317-eth.constants]
+
+[v317-eth.expressions]
+
 [tcp-client2]
 main_mode = "tcp-client"
 tcp_port = 10699
@@ -413,520 +1420,41 @@ reg_format = ""
 
 [tcp-client2.swap_words_reg]
 
-[DTSD1352]
-main_mode = "rtu-client"   # RS485 Modbus-RTU; tool acts as master/client
-tcp_port = 502
-tcp_host = "127.0.0.1"     # unused in rtu-* modes
-unit = 1                   # doc: Modbus address range 1..247 (default not stated)
-holding_count = 8196       # >= (max holding addr 0x2002 + 1 reg) + 1
-coil_count = 0             # no coils in this map
-discrete_count = 0         # no discrete inputs in this map
-input_count = 0            # no 3xxxx input registers in this map
+[tcp-client2.constants]
+
+[tcp-client2.expressions]
+
+[3030]
+main_mode = "tcp-client"
+tcp_port = 10699
+tcp_host = "127.0.0.1"
+unit = 1
+holding_count = 512
+coil_count = 512
+discrete_count = 512
+input_count = 512
 client_tick_ms = 200
 ui_tick_ms = 10
-device = "/dev/ttyUSB0"
-baudrate = 9600            # menu supports 1200..19200; default not stated
+device = "dev/null"
+baudrate = 9600
 databits = 8
-parity = "n"               # doc: no parity (None) for Modbus
+parity = "n"
 stopbits = 1
 flow = "none"
-reg_format = "u16"         # default: every plain register is unsigned 16-bit
+reg_format = ""
 
-[DTSD1352.labels]
-# HOLDING registers only; key = 0-based register index (== doc hex address)
-0 = "当前组合有功总电能 (kWh/kvarh, x0.01)"
-2 = "当前组合有功尖电能 (kWh/kvarh, x0.01)"
-4 = "当前组合有功峰电能 (kWh/kvarh, x0.01)"
-6 = "当前组合有功平电能 (kWh/kvarh, x0.01)"
-8 = "当前组合有功谷电能 (kWh/kvarh, x0.01)"
-10 = "当前正向总有功电能 (kWh/kvarh, x0.01)"
-12 = "当前正向有功尖电能 (kWh/kvarh, x0.01)"
-14 = "当前正向有功峰电能 (kWh/kvarh, x0.01)"
-16 = "当前正向有功平电能 (kWh/kvarh, x0.01)"
-18 = "当前正向有功谷电能 (kWh/kvarh, x0.01)"
-20 = "当前反向总有功电能 (kWh/kvarh, x0.01)"
-22 = "当前反向有功尖电能 (kWh/kvarh, x0.01)"
-24 = "当前反向有功峰电能 (kWh/kvarh, x0.01)"
-26 = "当前反向有功平电能 (kWh/kvarh, x0.01)"
-28 = "当前反向有功谷电能 (kWh/kvarh, x0.01)"
-30 = "当前组合无功总电能 (kWh/kvarh, x0.01)"
-32 = "当前组合无功尖电能 (kWh/kvarh, x0.01)"
-34 = "当前组合无功峰电能 (kWh/kvarh, x0.01)"
-36 = "当前组合无功平电能 (kWh/kvarh, x0.01)"
-38 = "当前组合无功谷电能 (kWh/kvarh, x0.01)"
-40 = "当前正向总无功电能 (kWh/kvarh, x0.01)"
-42 = "当前正向无功尖电能 (kWh/kvarh, x0.01)"
-44 = "当前正向无功峰电能 (kWh/kvarh, x0.01)"
-46 = "当前正向无功平电能 (kWh/kvarh, x0.01)"
-48 = "当前正向无功谷电能 (kWh/kvarh, x0.01)"
-50 = "当前反向总无功电能 (kWh/kvarh, x0.01)"
-52 = "当前反向无功尖电能 (kWh/kvarh, x0.01)"
-54 = "当前反向无功峰电能 (kWh/kvarh, x0.01)"
-56 = "当前反向无功平电能 (kWh/kvarh, x0.01)"
-58 = "当前反向无功谷电能 (kWh/kvarh, x0.01)"
-60 = "时间 秒/分 (R/W, 高字节=秒 低字节=分)"
-61 = "时间 时/日 (R/W, 高字节=时 低字节=日)"
-62 = "时间 月/年 (R/W, 高字节=月 低字节=年)"
-63 = "第一路通讯 通信地址/波特率 (R/W, 高8位=地址 低8位=波特率(0:1200,1:2400,2:4800,3:9600,4:19200))"
-64 = "脉冲常数 (R, imp/kWh)"
-65 = "第1时区 时段表号/起始日 (R/W, 时段表号1/2)"
-66 = "第1时区 起始月/第2时区时段表号 (R/W)"
-67 = "第2时区 起始日/起始月 (R/W)"
-68 = "第3时区 时段表号/起始日 (R/W)"
-69 = "第3时区 起始月/第4时区时段表号 (R/W)"
-70 = "第4时区 起始日/起始月 (R/W)"
-71 = "时段表1 第1时段 费率号/起始分 (R/W, 费率1尖2峰3平4谷0无)"
-72 = "时段表1 第1时段 起始时/第2时段费率号 (R/W)"
-73 = "时段表1 第2时段 起始分/起始时 (R/W)"
-74 = "时段表1 第3时段 费率号/起始分 (R/W)"
-75 = "时段表1 第3时段 起始时/第4时段费率号 (R/W)"
-76 = "时段表1 第4时段 起始分/起始时 (R/W)"
-77 = "时段表1 第5时段 费率号/起始分 (R/W)"
-78 = "时段表1 第5时段 起始时/第6时段费率号 (R/W)"
-79 = "时段表1 第6时段 起始分/起始时 (R/W)"
-80 = "时段表1 第7时段 费率号/起始分 (R/W)"
-81 = "时段表1 第7时段 起始时/第8时段费率号 (R/W)"
-82 = "时段表1 第8时段 起始分/起始时 (R/W)"
-83 = "时段表2 第1时段 费率号/起始分 (R/W)"
-84 = "时段表2 第1时段 起始时/第2时段费率号 (R/W)"
-85 = "时段表2 第2时段 起始分/起始时 (R/W)"
-86 = "时段表2 第3时段 费率号/起始分 (R/W)"
-87 = "时段表2 第3时段 起始时/第4时段费率号 (R/W)"
-88 = "时段表2 第4时段 起始分/起始时 (R/W)"
-89 = "时段表2 第5时段 费率号/起始分 (R/W)"
-90 = "时段表2 第5时段 起始时/第6时段费率号 (R/W)"
-91 = "时段表2 第6时段 起始分/起始时 (R/W)"
-92 = "时段表2 第7时段 费率号/起始分 (R/W)"
-93 = "时段表2 第7时段 起始时/第8时段费率号 (R/W)"
-94 = "时段表2 第8时段 起始分/起始时 (R/W)"
-95 = "时段表2 第9时段 费率号/起始分 (R/W)"
-96 = "时段表2 第9时段 起始时 (R/W)"
-97 = "A相电压 (R, U=data*PT*0.1, V, x0.1)"
-98 = "B相电压 (R, U=data*PT*0.1, V, x0.1)"
-99 = "C相电压 (R, U=data*PT*0.1, V, x0.1)"
-100 = "A相电流 (R, I=data*CT*0.01, A, x0.01)"
-101 = "B相电流 (R, I=data*CT*0.01, A, x0.01)"
-102 = "C相电流 (R, I=data*CT*0.01, A, x0.01)"
-119 = "频率 (R, F=data*0.01, Hz, x0.01)"
-120 = "A-B线电压 (R, U=data*PT*0.1, V, x0.1)"
-121 = "C-B线电压 (R, U=data*PT*0.1, V, x0.1)"
-122 = "A-C线电压 (R, U=data*PT*0.1, V, x0.1)"
-123 = "正向有功最大需量 (R, kW, x0.001)"
-124 = "正向有功需量发生时间 分/时 (R)"
-125 = "正向有功需量发生时间 日/月 (R)"
-126 = "反向有功最大需量 (R, kW, x0.001)"
-127 = "反向有功需量发生时间 分/时 (R)"
-128 = "反向有功需量发生时间 日/月 (R)"
-129 = "正向无功最大需量 (R, kvar, x0.001)"
-130 = "正向无功需量发生时间 分/时 (R)"
-131 = "正向无功需量发生时间 日/月 (R)"
-132 = "反向无功最大需量 (R, kvar, x0.001)"
-133 = "反向无功需量发生时间 分/时 (R)"
-134 = "反向无功需量发生时间 日/月 (R)"
-135 = "A相正向有功电能 (kWh, x0.01)"
-137 = "B相正向有功电能 (kWh, x0.01)"
-139 = "C相正向有功电能 (kWh, x0.01)"
-141 = "电压变比 PT (R/W)"
-142 = "电流变比 CT (R/W)"
-143 = "DIDO状态/失压状态 (R, bitmap: b0-b2 ABC过压 b3-b5 ABC失压 b6-b8 ABC逆向 b9 DI b10 DO)"
-144 = "保留 (R)"
-145 = "运行状态1(高8位)/运行状态2(低8位) (R/W)"
-146 = "零序电流 (R, A)"
-147 = "电压不平衡度 (R, 0.1%)"
-148 = "电流不平衡度 (R, 0.1%)"
-149 = "第一路通讯 校验位/停止位 (R/W, 高8位校验(0无,2偶) 低8位停止(0:1位,1:2位))"
-150 = "第二路通讯 通信地址/波特率 (R/W, 同第一路)"
-151 = "第二路通讯 校验位/停止位 (R/W, 同第一路)"
-178 = "时段表1 第9时段 费率号/起始分 (R/W)"
-179 = "时段表1 第9时段 起始时/第10时段费率号 (R/W)"
-180 = "时段表1 第10时段 起始分/起始时 (R/W)"
-181 = "时段表1 第11时段 费率号/起始分 (R/W)"
-182 = "时段表1 第11时段 起始时/第12时段费率号 (R/W)"
-183 = "时段表1 第12时段 起始分/起始时 (R/W)"
-184 = "时段表1 第13时段 费率号/起始分 (R/W)"
-185 = "时段表1 第13时段 起始时/第14时段费率号 (R/W)"
-186 = "时段表1 第14时段 起始分/起始时 (R/W)"
-187 = "时段表2 第9时段 费率号/起始分 (R/W)"
-188 = "时段表2 第9时段 起始时/第10时段费率号 (R/W)"
-189 = "时段表2 第10时段 起始分/起始时 (R/W)"
-190 = "时段表2 第11时段 费率号/起始分 (R/W)"
-191 = "时段表2 第11时段 起始时/第12时段费率号 (R/W)"
-192 = "时段表2 第12时段 起始分/起始时 (R/W)"
-193 = "时段表2 第13时段 费率号/起始分 (R/W)"
-194 = "时段表2 第13时段 起始时/第14时段费率号 (R/W)"
-195 = "时段表2 第14时段 起始分/起始时 (R/W)"
-289 = "日冻结时间 (R/W, 高字节无效 低字节抄表时)"
-290 = "月冻结时间 (R/W, 高字节抄表日 低字节抄表时)"
-356 = "A相有功功率 (kW/kvar/kVA, signed, x0.0001)"
-358 = "B相有功功率 (kW/kvar/kVA, signed, x0.0001)"
-360 = "C相有功功率 (kW/kvar/kVA, signed, x0.0001)"
-362 = "总有功功率 (kW/kvar/kVA, signed, x0.0001)"
-364 = "A相无功功率 (kW/kvar/kVA, signed, x0.0001)"
-366 = "B相无功功率 (kW/kvar/kVA, signed, x0.0001)"
-368 = "C相无功功率 (kW/kvar/kVA, signed, x0.0001)"
-370 = "总无功功率 (kW/kvar/kVA, signed, x0.0001)"
-372 = "A相视在功率 (kW/kvar/kVA, signed, x0.0001)"
-374 = "B相视在功率 (kW/kvar/kVA, signed, x0.0001)"
-376 = "C相视在功率 (kW/kvar/kVA, signed, x0.0001)"
-378 = "总视在功率 (kW/kvar/kVA, signed, x0.0001)"
-380 = "A相功率因数 (R, PF=data*0.001, signed, x0.001)"
-381 = "B相功率因数 (R, PF=data*0.001, signed, x0.001)"
-382 = "C相功率因数 (R, PF=data*0.001, signed, x0.001)"
-383 = "总功率因数 (R, PF=data*0.001, signed, x0.001)"
-384 = "当日正向有功最大需量 (R, x0.001)"
-385 = "发生时间 分/时 (R)"
-386 = "当日反向有功最大需量 (R, x0.001)"
-387 = "发生时间 分/时 (R)"
-388 = "当日正向无功最大需量 (R, x0.001)"
-389 = "发生时间 分/时 (R)"
-390 = "当日反向无功最大需量 (R, x0.001)"
-391 = "发生时间 分/时 (R)"
-392 = "上1日正向有功最大需量 (R, x0.001)"
-393 = "发生时间 分/时 (R)"
-394 = "上1日反向有功最大需量 (R, x0.001)"
-395 = "发生时间 分/时 (R)"
-396 = "上1日正向无功最大需量 (R, x0.001)"
-397 = "发生时间 分/时 (R)"
-398 = "上1日反向无功最大需量 (R, x0.001)"
-399 = "发生时间 分/时 (R)"
-400 = "上2日正向有功最大需量 (R, x0.001)"
-401 = "发生时间 分/时 (R)"
-402 = "上2日反向有功最大需量 (R, x0.001)"
-403 = "发生时间 分/时 (R)"
-404 = "上2日正向无功最大需量 (R, x0.001)"
-405 = "发生时间 分/时 (R)"
-406 = "上2日反向无功最大需量 (R, x0.001)"
-407 = "发生时间 分/时 (R)"
-408 = "当前正向有功需量 (R, x0.001)"
-409 = "当前反向有功需量 (R, x0.001)"
-410 = "当前正向无功需量 (R, x0.001)"
-411 = "当前反向无功需量 (R, x0.001)"
-512 = "A相电压极大值 (R, x0.1)"
-513 = "A相电压极大值发生时间 月/日 (R)"
-514 = "A相电压极大值发生时间 时/分 (R)"
-515 = "B相电压极大值及发生时间 [composite value+time, 3 regs, raw u16]"
-518 = "C相电压极大值及发生时间 [composite value+time, 3 regs, raw u16]"
-521 = "A相电流极大值及发生时间 [composite value+time, 3 regs, raw u16]"
-524 = "B相电流极大值及发生时间 [composite value+time, 3 regs, raw u16]"
-527 = "C相电流极大值及发生时间 [composite value+time, 3 regs, raw u16]"
-530 = "A相有功功率极大值 (kW, signed, x0.0001)"
-532 = "A相有功功率极大值发生时间 月/日 (R)"
-533 = "A相有功功率极大值发生时间 时/分 (R)"
-534 = "B相有功功率极大值及发生时间 [composite value+time, 4 regs, raw u16]"
-538 = "C相有功功率极大值及发生时间 [composite value+time, 4 regs, raw u16]"
-542 = "总有功功率极大值及发生时间 [composite value+time, 4 regs, raw u16]"
-546 = "A相无功功率极大值及发生时间 [composite value+time, 4 regs, raw u16]"
-550 = "B相无功功率极大值及发生时间 [composite value+time, 4 regs, raw u16]"
-554 = "C相无功功率极大值及发生时间 [composite value+time, 4 regs, raw u16]"
-558 = "总无功功率极大值及发生时间 [composite value+time, 4 regs, raw u16]"
-562 = "A相视在功率极大值及发生时间 [composite value+time, 4 regs, raw u16]"
-566 = "B相视在功率极大值及发生时间 [composite value+time, 4 regs, raw u16]"
-570 = "C相视在功率极大值及发生时间 [composite value+time, 4 regs, raw u16]"
-574 = "总视在功率极大值及发生时间 [composite value+time, 4 regs, raw u16]"
-578 = "A相电压极小值及发生时间 [composite value+time, 3 regs, raw u16]"
-581 = "B相电压极小值及发生时间 [composite value+time, 3 regs, raw u16]"
-584 = "C相电压极小值及发生时间 [composite value+time, 3 regs, raw u16]"
-587 = "A相电流极小值及发生时间 [composite value+time, 3 regs, raw u16]"
-590 = "B相电流极小值及发生时间 [composite value+time, 3 regs, raw u16]"
-593 = "C相电流极小值及发生时间 [composite value+time, 3 regs, raw u16]"
-596 = "A相有功功率极小值及发生时间 [composite value+time, 4 regs, raw u16]"
-600 = "B相有功功率极小值及发生时间 [composite value+time, 4 regs, raw u16]"
-604 = "C相有功功率极小值及发生时间 [composite value+time, 4 regs, raw u16]"
-608 = "总有功功率极小值及发生时间 [composite value+time, 4 regs, raw u16]"
-612 = "A相无功功率极小值及发生时间 [composite value+time, 4 regs, raw u16]"
-616 = "B相无功功率极小值及发生时间 [composite value+time, 4 regs, raw u16]"
-620 = "C相无功功率极小值及发生时间 [composite value+time, 4 regs, raw u16]"
-624 = "总无功功率极小值及发生时间 [composite value+time, 4 regs, raw u16]"
-628 = "A相视在功率极小值及发生时间 [composite value+time, 4 regs, raw u16]"
-632 = "B相视在功率极小值及发生时间 [composite value+time, 4 regs, raw u16]"
-638 = "C相视在功率极小值及发生时间 [composite value+time, 4 regs, raw u16]"
-640 = "总视在功率极小值及发生时间 [composite value+time, 4 regs, raw u16]"
-1501 = "THDUa 电压总畸变率 (R, %, x0.01)"
-1502 = "THDUb 电压总畸变率 (R, %, x0.01)"
-1503 = "THDUc 电压总畸变率 (R, %, x0.01)"
-1504 = "THDIa 电流总畸变率 (R, %, x0.01)"
-1505 = "THDIb 电流总畸变率 (R, %, x0.01)"
-1506 = "THDIc 电流总畸变率 (R, %, x0.01)"
-1507 = "THUa 电压2~31次谐波 [block of 30 regs]"
-1537 = "THUb 电压2~31次谐波 [block of 30 regs]"
-1567 = "THUc 电压2~31次谐波 [block of 30 regs]"
-1597 = "THIa 电流2~31次谐波 [block of 30 regs]"
-1627 = "THIb 电流2~31次谐波 [block of 30 regs]"
-1657 = "THIc 电流2~31次谐波 [block of 30 regs]"
-1687 = "A相基波电压 (R, x0.1)"
-1688 = "B相基波电压 (R, x0.1)"
-1689 = "C相基波电压 (R, x0.1)"
-1690 = "A相谐波电压 (R, x0.1)"
-1691 = "B相谐波电压 (R, x0.1)"
-1692 = "C相谐波电压 (R, x0.1)"
-1693 = "A相基波电流 (R, x0.01)"
-1694 = "B相基波电流 (R, x0.01)"
-1695 = "C相基波电流 (R, x0.01)"
-1696 = "A相谐波电流 (R, x0.01)"
-1697 = "B相谐波电流 (R, x0.01)"
-1698 = "C相谐波电流 (R, x0.01)"
-1699 = "A相基波有功功率 (R, x0.001)"
-1700 = "B相基波有功功率 (R, x0.001)"
-1701 = "C相基波有功功率 (R, x0.001)"
-1702 = "总基波有功功率 (R, x0.001)"
-1703 = "A相基波无功功率 (R, x0.001)"
-1704 = "B相基波无功功率 (R, x0.001)"
-1705 = "C相基波无功功率 (R, x0.001)"
-1706 = "总基波无功功率 (R, x0.001)"
-1707 = "A相谐波有功功率 (R, x0.001)"
-1708 = "B相谐波有功功率 (R, x0.001)"
-1709 = "C相谐波有功功率 (R, x0.001)"
-1710 = "总谐波有功功率 (R, x0.001)"
-1711 = "A相谐波无功功率 (R, x0.001)"
-1712 = "B相谐波无功功率 (R, x0.001)"
-1713 = "C相谐波无功功率 (R, x0.001)"
-1714 = "总谐波无功功率 (R, x0.001)"
-1792 = "时段表3 第1时段 费率号/起始分 (R/W)"
-1793 = "时段表3 第1时段 起始时/第2时段费率号 (R/W)"
-1794 = "时段表3 第2时段 起始分/起始时 (R/W)"
-1795 = "时段表3 第3时段 费率号/起始分 (R/W)"
-1796 = "时段表3 第3时段 起始时/第4时段费率号 (R/W)"
-1797 = "时段表3 第4时段 起始分/起始时 (R/W)"
-1798 = "时段表3 第5时段 费率号/起始分 (R/W)"
-1799 = "时段表3 第5时段 起始时/第6时段费率号 (R/W)"
-1800 = "时段表3 第6时段 起始分/起始时 (R/W)"
-1801 = "时段表3 第7时段 费率号/起始分 (R/W)"
-1802 = "时段表3 第7时段 起始时/第8时段费率号 (R/W)"
-1803 = "时段表3 第8时段 起始分/起始时 (R/W)"
-1804 = "时段表3 第9时段 费率号/起始分 (R/W)"
-1805 = "时段表3 第9时段 起始时/第10时段费率号 (R/W)"
-1806 = "时段表3 第10时段 起始分/起始时 (R/W)"
-1807 = "时段表3 第11时段 费率号/起始分 (R/W)"
-1808 = "时段表3 第11时段 起始时/第12时段费率号 (R/W)"
-1809 = "时段表3 第12时段 起始分/起始时 (R/W)"
-1810 = "时段表3 第13时段 费率号/起始分 (R/W)"
-1811 = "时段表3 第13时段 起始时/第14时段费率号 (R/W)"
-1812 = "时段表3 第14时段 起始分/起始时 (R/W)"
-1813 = "时段表4 第1时段 费率号/起始分 (R/W)"
-1814 = "时段表4 第1时段 起始时/第2时段费率号 (R/W)"
-1815 = "时段表4 第2时段 起始分/起始时 (R/W)"
-1816 = "时段表4 第3时段 费率号/起始分 (R/W)"
-1817 = "时段表4 第3时段 起始时/第4时段费率号 (R/W)"
-1818 = "时段表4 第4时段 起始分/起始时 (R/W)"
-1819 = "时段表4 第5时段 费率号/起始分 (R/W)"
-1820 = "时段表4 第5时段 起始时/第6时段费率号 (R/W)"
-1821 = "时段表4 第6时段 起始分/起始时 (R/W)"
-1822 = "时段表4 第7时段 费率号/起始分 (R/W)"
-1823 = "时段表4 第7时段 起始时/第8时段费率号 (R/W)"
-1824 = "时段表4 第8时段 起始分/起始时 (R/W)"
-1825 = "时段表4 第9时段 费率号/起始分 (R/W)"
-1826 = "时段表4 第9时段 起始时/第10时段费率号 (R/W)"
-1827 = "时段表4 第10时段 起始分/起始时 (R/W)"
-1828 = "时段表4 第11时段 费率号/起始分 (R/W)"
-1829 = "时段表4 第11时段 起始时/第12时段费率号 (R/W)"
-1830 = "时段表4 第12时段 起始分/起始时 (R/W)"
-1831 = "时段表4 第13时段 费率号/起始分 (R/W)"
-1832 = "时段表4 第13时段 起始时/第14时段费率号 (R/W)"
-1833 = "时段表4 第14时段 起始分/起始时 (R/W)"
-4097 = "上1月电能及需量块 [60-reg block read]"
-4098 = "上2月电能及需量块 [60-reg block read]"
-4353 = "上1日电能及需量块 [60-reg block read]"
-4354 = "上2日电能及需量块 [60-reg block read]"
-4442 = "上90日电能及需量块 [60-reg block read]"
-8192 = "T1 温度 (R, x0.1, degC)"
-8193 = "T2 温度 (R, x0.1, degC)"
-8194 = "T3 温度 (R, x0.1, degC)"
+[3030.labels]
 
-[DTSD1352.reg_combinations]
-# multi-register / non-default decodes. key = 0-based start address
-0 = "u32"
-2 = "u32"
-4 = "u32"
-6 = "u32"
-8 = "u32"
-10 = "u32"
-12 = "u32"
-14 = "u32"
-16 = "u32"
-18 = "u32"
-20 = "u32"
-22 = "u32"
-24 = "u32"
-26 = "u32"
-28 = "u32"
-30 = "u32"
-32 = "u32"
-34 = "u32"
-36 = "u32"
-38 = "u32"
-40 = "u32"
-42 = "u32"
-44 = "u32"
-46 = "u32"
-48 = "u32"
-50 = "u32"
-52 = "u32"
-54 = "u32"
-56 = "u32"
-58 = "u32"
-135 = "u32"
-137 = "u32"
-139 = "u32"
-356 = "i32"
-358 = "i32"
-360 = "i32"
-362 = "i32"
-364 = "i32"
-366 = "i32"
-368 = "i32"
-370 = "i32"
-372 = "i32"
-374 = "i32"
-376 = "i32"
-378 = "i32"
-530 = "i32"
+[3030.reg_combinations]
+14 = "hex"
+10 = "i16"
+7 = "i16"
+12 = "i16"
 
-[DTSD1352.constants]
-PT = 1.0
-CT = 1.0
-VOLT_SCALE = 0.1
-CURR_SCALE = 0.01
-PWR_SCALE = 0.0001
-FREQ_SCALE = 0.01
-NEED_SCALE = 0.001
+[3030.swap_bytes_reg]
 
-[DTSD1352.expressions]
-# Voltage expressions (raw * PT * 0.1)
-97 = "reg[97] * PT * VOLT_SCALE"
-98 = "reg[98] * PT * VOLT_SCALE"
-99 = "reg[99] * PT * VOLT_SCALE"
-# Current expressions (raw * CT * 0.01)
-100 = "reg[100] * CT * CURR_SCALE"
-101 = "reg[101] * CT * CURR_SCALE"
-102 = "reg[102] * CT * CURR_SCALE"
-# Frequency (raw * 0.01)
-119 = "reg[119] * FREQ_SCALE"
-# Total active power (raw * 0.0001)
-362 = "reg[362] * PWR_SCALE"
-# Power factor (raw * 0.001)
-383 = "reg[383] * 0.001"
+[3030.swap_words_reg]
 
-[DTSD1352.swap_bytes_reg]
-# none: doc example 00 00 30 26 -> value = 0x00003026 (default ABCD)
+[3030.constants]
 
-[DTSD1352.swap_words_reg]
-# none: word order is high-word-first (ABCD), confirmed by read example
-
-[KKDES_B21C]
-main_mode = "rtu-client"   # RS485 Modbus-RTU; tool acts as master/client
-tcp_port = 502
-tcp_host = "127.0.0.1"     # unused in rtu-* modes
-unit = 1                   # doc: slave address range 1..247 (default not stated)
-holding_count = 18696      # >= (max holding addr 0x4906 = 18694 + 1 reg) + 1
-coil_count = 0             # no coils in this map
-discrete_count = 0         # no discrete inputs in this map
-input_count = 0            # no 3xxxx input registers in this map
-client_tick_ms = 300       # doc: keep >=300 ms between requests at 9600 baud
-ui_tick_ms = 10
-device = "/dev/ttyUSB0"
-baudrate = 9600            # menu supports 1200..19200; default not stated
-databits = 8
-parity = "n"               # doc: no/even/odd programmable; default not stated
-stopbits = 1
-flow = "none"
-reg_format = "u16"         # default: every plain register is unsigned 16-bit
-
-[KKDES_B21C.labels]
-# HOLDING registers only; key = 0-based register index = the doc's hex address
-# ---- read-only electrical parameters (func 03) ----
-16384 = "相电压A (0.1V, x0.1)"
-16386 = "相电压B (0.1V, x0.1)"
-16388 = "相电压C (0.1V, x0.1)"
-16390 = "线电压AB (0.1V, x0.1)"
-16392 = "线电压BC (0.1V, x0.1)"
-16394 = "线电压CA (0.1V, x0.1)"
-16396 = "相电流A (0.001A, x0.001)"
-16398 = "相电流B (0.001A, x0.001)"
-16400 = "相电流C (0.001A, x0.001)"
-16402 = "有功功率A (0.1W, x0.1, 有符号)"
-16404 = "有功功率B (0.1W, x0.1, 有符号)"
-16406 = "有功功率C (0.1W, x0.1, 有符号)"
-16408 = "总有功功率 (0.1W, x0.1, 有符号)"
-16410 = "无功功率A (0.1var, x0.1, 有符号)"
-16412 = "无功功率B (0.1var, x0.1, 有符号)"
-16414 = "无功功率C (0.1var, x0.1, 有符号)"
-16416 = "总无功功率 (0.1var, x0.1, 有符号)"
-16418 = "视在功率A (0.1VA, x0.1, 有符号)"
-16420 = "视在功率B (0.1VA, x0.1, 有符号)"
-16422 = "视在功率C (0.1VA, x0.1, 有符号)"
-16424 = "总视在功率 (0.1VA, x0.1, 有符号)"
-16426 = "功率因数A (0.001, x0.001, 有符号, -1..1)"
-16428 = "功率因数B (0.001, x0.001, 有符号, -1..1)"
-16430 = "功率因数C (0.001, x0.001, 有符号, -1..1)"
-16432 = "总功率因数 (0.001, x0.001, 有符号, -1..1)"
-16434 = "频率 (0.01Hz, x0.01)"
-16436 = "有功电度 (0.01kWh, x0.01)"
-16438 = "无功电度 (0.01kvarh, x0.01)"
-16440 = "正向有功电度 (0.01kWh, x0.01)"
-16442 = "负向有功电度 (0.01kWh, x0.01)"
-16444 = "正向无功电度 (0.01kvarh, x0.01)"
-16446 = "负向无功电度 (0.01kvarh, x0.01)"
-# ---- system setting parameters (func 03 read / 06,10 write, 16-bit) ----
-18432 = "接线方式 (0=三相四线,1=三相三线, 无小数点)"
-18433 = "电压变比PT1 (0.1kV, R/W)"
-18434 = "电压变比PT2 (0.1V, R/W)"
-18435 = "电流变比CT1 (1A, R/W)"
-18436 = "电流变比CT2 (0.1A, R/W)"
-18437 = "通信地址1 (1..247, R/W)"
-18438 = "波特率1 (0=1200,1=2400,2=4800,3=9600,4=19200, R/W)"
-18439 = "数据格式1 (校验/停止位, R/W)"
-18440 = "通信地址2 (1..247, R/W)"
-18441 = "波特率2 (同上, R/W)"
-18442 = "数据格式2 (校验/停止位, R/W)"
-18443 = "开关量输出 (R, bitmap: bit0=报警1动作 bit1=报警2动作, 1=动作)"
-18444 = "开关量输入 (R, bitmap: bit0..3=DI1..DI4, 1=接通)"
-18445 = "遥控输入 (R/W, bitmap: bit0=遥控1 bit1=遥控2, 1=接通)"
-# ---- alarm channel 1 (func 03 read / 06,10 write, 16-bit) ----
-18688 = "第1路报警方式 (R/W)"
-18689 = "第1路报警单位 (0=1,1=K,2=M, R/W)"
-18690 = "第1路报警值 (0.1, R/W)"
-18691 = "第1路回差值 (0.1, R/W)"
-18692 = "第1路报警输出方式 (R, 无小数点)"
-18693 = "第1路动作延时 (0.1s, R/W)"
-18694 = "第1路切除延时 (0.1s, R/W)"
-
-[KKDES_B21C.reg_combinations]
-# all 4-byte "long" read-only params -> signed 32-bit (i32). key = 0-based start address
-16384 = "i32"
-16386 = "i32"
-16388 = "i32"
-16390 = "i32"
-16392 = "i32"
-16394 = "i32"
-16396 = "i32"
-16398 = "i32"
-16400 = "i32"
-16402 = "i32"
-16404 = "i32"
-16406 = "i32"
-16408 = "i32"
-16410 = "i32"
-16412 = "i32"
-16414 = "i32"
-16416 = "i32"
-16418 = "i32"
-16420 = "i32"
-16422 = "i32"
-16424 = "i32"
-16426 = "i32"
-16428 = "i32"
-16430 = "i32"
-16432 = "i32"
-16434 = "i32"
-16436 = "i32"
-16438 = "i32"
-16440 = "i32"
-16442 = "i32"
-16444 = "i32"
-16446 = "i32"
-
-[KKDES_B21C.swap_bytes_reg]
-# none: doc example 00 00 08 98 -> value = 0x00000898 (220.0V), default ABCD
-
-[KKDES_B21C.swap_words_reg]
-# none: word order is high-word-first (ABCD), confirmed by read example
+[3030.expressions]

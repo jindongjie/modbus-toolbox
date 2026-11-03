@@ -218,6 +218,10 @@ pub struct Ui {
     pub search_buf: String,
     /// 当前寄存器数据解释格式（UI 本地副本，与 AppState 同步）
     pub reg_format: RegDataFormat,
+    /// 通过 u/s/h/b 手动切换过格式类型的 holding 寄存器：显示原始值，忽略表达式
+    pub holding_manual_fmt: std::collections::HashSet<usize>,
+    /// 通过 u/s/h/b 手动切换过格式类型的 input 寄存器：显示原始值，忽略表达式
+    pub input_manual_fmt: std::collections::HashSet<usize>,
 
     // --- 配置信息弹窗 ---
     /// 是否显示配置信息弹窗
@@ -383,6 +387,8 @@ impl Ui {
             search_mode: false,
             search_buf: String::new(),
             reg_format,
+            holding_manual_fmt: std::collections::HashSet::new(),
+            input_manual_fmt: std::collections::HashSet::new(),
             show_profile_info: false,
             args: crate::Args::default(),
             last_seen_version: 0,

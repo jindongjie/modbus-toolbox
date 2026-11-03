@@ -36,6 +36,25 @@ u16, i16, u32, i32, u64, i64, u128, i128, f16, f32, f64, hex, bin, ascii
   string), fall back to u16/u32/hex and flag it in the summary — never invent
   an interpretation.
 
+**Choosing the data type from the register's MEANING (not just its width):**
+The doc's "data type" column is often just the raw width. Pick the FORMAT from
+what the register actually represents:
+- **Bitmap / flags / status word** — each bit is a separate flag (e.g.
+  "bit0 = error, bit1 = running, bit3 = alarm"): use `bin` so the bits are
+  visible and line up with the doc's bit table. Keep the per-bit meanings in
+  the label (e.g. `12 = "Device flags (bit0=err,bit1=run,bit3=alarm)"`).
+- **Unsigned value, never negative** (counter, index, raw reading): `u16` /
+  `u32` / `u64`.
+- **Signed value, can be negative** (temperature, offset, delta): `i16` /
+  `i32` / `i64`.
+- **Analog / floating-point measurement**: `f32` (most common) or `f64`
+  (64-bit IEEE double).
+- **Unknown / raw / for debugging**: `hex` (shows the raw bits; the safe choice
+  when the type is unclear).
+- **Text stored across registers**: `ascii`.
+When the type is ambiguous, prefer `hex` and flag it for confirmation rather
+than guessing a numeric type.
+
 # 4. Output — exactly this TOML block (fill in, don't rename fields):
 
 ```toml
@@ -104,6 +123,12 @@ VOLT_SCALE = 0.1
     CDAB        -> swap_words_reg = "true"
     BADC        -> swap_bytes_reg = "true"
     DCBA        -> BOTH byte and word swap = "true"
+  How to decide: use the order the doc states. If the doc is silent, DEFAULT to
+  ABCD and FLAG the register (in the summary) to confirm the order against one
+  known live value — e.g. a reading whose real-world value is documented (a known
+  voltage) or a counter you can watch increment. A wrong word/byte order is the
+  most common cause of a value that looks "random" (off by a factor of 256 or
+  65536, or with the high/low halves swapped).
 - Labels: include unit and common enum values, e.g. 0 = "Run state (0=stop,1=run)".
 - Scale factors: two options, pick whichever the doc makes clearer:
   1. Note the scale (e.g. "x0.1") in the label — the display shows the RAW value.
