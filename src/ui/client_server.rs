@@ -421,6 +421,11 @@ pub async fn run_ui(
                             if ui.pattern_dialog_open {
                                 render_pattern_dialog(f, &ui, &s);
                             }
+
+                            // --- 退出确认弹窗 ---
+                            if ui.show_confirm_quit {
+                                render_confirm_quit_dialog(f, &ui);
+                            }
                         })?;
                         ui.last_seen_version = s.version;
                         ui.needs_redraw = false;
@@ -464,6 +469,22 @@ pub async fn run_ui(
 
                                 let is_monitor_mode = args.main_mode.to_ascii_lowercase().contains("monitor");
                                 let is_client_mode = args.main_mode.to_ascii_lowercase().contains("client");
+
+                                // --- 退出确认弹窗：拦截所有按键 ---
+                                if ui.show_confirm_quit {
+                                    match code {
+                                        KeyCode::Char('y') | KeyCode::Char('Y') | KeyCode::Enter => {
+                                            ui.show_confirm_quit = false;
+                                            break Ok(());
+                                        }
+                                        KeyCode::Char('n') | KeyCode::Char('N') | KeyCode::Esc => {
+                                            ui.show_confirm_quit = false;
+                                            set_status(&mut ui, t!("run_ui.confirm_quit_cancelled"));
+                                        }
+                                        _ => {}
+                                    }
+                                    continue;
+                                }
 
                                 // --- 显式关闭各对话框 ---
                                 if ui.pattern_dialog_open {
@@ -730,7 +751,7 @@ pub async fn run_ui(
                                         KeyCode::Backspace => {
                                             ui.search_buf.pop();
                                         }
-                                        KeyCode::Enter | KeyCode::Esc => {
+                                        KeyCode::Enter => {
                                             ui.search_mode = false;
                                             if ui.search_buf.is_empty() {
                                                 ui.status_msg = None;
@@ -738,6 +759,11 @@ pub async fn run_ui(
                                                 let msg = format!("搜索: {}", ui.search_buf);
                                                 set_status(&mut ui, msg);
                                             }
+                                        }
+                                        KeyCode::Esc => {
+                                            ui.search_mode = false;
+                                            ui.search_buf.clear();
+                                            ui.status_msg = None;
                                         }
                                         _ => {}
                                     }
@@ -823,12 +849,52 @@ pub async fn run_ui(
                                                 }
                                             }
                                         }
+                                        // PgDown: 向下翻约一页（约 20 个可见寄存器），而非直接跳到末尾
                                         KeyCode::PageDown => {
-                                            let len = state.read().await.holding.len();
-                                            ui.selected = len.saturating_sub(1);
+                                            const PAGE_SIZE: usize = 20;
+                                            let s = state.read().await;
+                                            let max = reg_view_len(&s, ui.reg_view);
+                                            let combinations = match ui.reg_view {
+                                                REG_VIEW_HOLDING => &s.holding_combinations,
+                                                REG_VIEW_INPUT => &s.input_combinations,
+                                                _ => &s.holding_combinations,
+                                            };
+                                            let mut target = ui.selected.saturating_add(PAGE_SIZE).min(max.saturating_sub(1));
+                                            // 跳过次级寄存器：若目标落在次级区间，向后找最近可见寄存器
+                                            if is_secondary_register(target, combinations) {
+                                                target = next_visible_reg(target, max, combinations)
+                                                    .or_else(|| prev_visible_reg(target, combinations))
+                                                    .unwrap_or(target);
+                                            }
+                                            drop(s);
+                                            if target != ui.selected {
+                                                ui.selected = target;
+                                                ui.needs_redraw = true;
+                                            }
                                         }
+                                        // PgUp: 向上翻约一页（约 20 个可见寄存器），而非直接跳到开头
                                         KeyCode::PageUp => {
-                                            ui.selected = 0;
+                                            const PAGE_SIZE: usize = 20;
+                                            let s = state.read().await;
+                                            let combinations = match ui.reg_view {
+                                                REG_VIEW_HOLDING => &s.holding_combinations,
+                                                REG_VIEW_INPUT => &s.input_combinations,
+                                                _ => &s.holding_combinations,
+                                            };
+                                            let target = ui.selected.saturating_sub(PAGE_SIZE);
+                                            // 跳过次级寄存器：若目标落在次级区间，向前找最近可见寄存器
+                                            let target = if is_secondary_register(target, combinations) {
+                                                prev_visible_reg(target, combinations)
+                                                    .or_else(|| next_visible_reg(target, reg_view_len(&s, ui.reg_view), combinations))
+                                                    .unwrap_or(target)
+                                            } else {
+                                                target
+                                            };
+                                            drop(s);
+                                            if target != ui.selected {
+                                                ui.selected = target;
+                                                ui.needs_redraw = true;
+                                            }
                                         }
                                         KeyCode::Home => {
                                             ui.selected = 0;
@@ -1675,6 +1741,31 @@ pub async fn run_ui(
                                                 ui.status_msg = Some("/_ 搜索地址或标签".to_string());
                                             }
                                         }
+                                        // Esc: 返回主菜单；若连接活跃则弹确认框
+                                        KeyCode::Esc => {
+                                            if is_monitor_mode && ui.monitor_picking {
+                                                // 监听模式正在选配置 → 退出监听选择
+                                                ui.monitor_picking = false;
+                                                set_status(&mut ui, t!("run_ui.monitor_cancelled"));
+                                            } else if is_monitor_mode {
+                                                // 监听模式 → 直接返回主菜单
+                                                break Ok(());
+                                            } else {
+                                                // 客户端/服务端模式：检查连接是否活跃
+                                                let s = state.read().await;
+                                                let connected = s.last_frame.is_some()
+                                                    || (is_client_mode && s.io_fail_streak < 2)
+                                                    || server_status.read().await.is_some();
+                                                drop(s);
+                                                if connected {
+                                                    ui.show_confirm_quit = true;
+                                                    ui.needs_redraw = true;
+                                                } else {
+                                                    // 未连接 → 直接返回主菜单
+                                                    break Ok(());
+                                                }
+                                            }
+                                        }
                                         _ => {}
                                     }
                                 }
@@ -1909,14 +2000,28 @@ fn render_register_table(
     // 调整 selected 到过滤列表中（也处理 selected 是次级寄存器的情况）
     if !filtered_indices.is_empty() && !filtered_indices.contains(&ui.selected) {
         ui.selected = filtered_indices[0];
-        if ui.selected < ui.scroll {
-            ui.scroll = ui.selected;
-        }
     }
 
-    // 由过滤列表驱动滚动
-    if visible_rows > 0 && ui.scroll + visible_rows > filtered_len {
-        ui.scroll = filtered_len.saturating_sub(visible_rows);
+    // 先确保 selected 在 filtered_indices 中定位到正确位置，再驱动滚动，
+    // 避免 scroll 被过早 clamp 到过小值导致高亮行落在可见区域之外。
+    if !filtered_indices.is_empty() {
+        let sel_pos = filtered_indices
+            .iter()
+            .position(|&x| x == ui.selected)
+            .unwrap_or(0);
+
+        // selected 在可见区域上方
+        if sel_pos < ui.scroll {
+            ui.scroll = sel_pos;
+        }
+        // selected 在可见区域下方
+        if visible_rows > 0 && sel_pos >= ui.scroll + visible_rows {
+            ui.scroll = sel_pos + 1 - visible_rows;
+        }
+        // 过滤列表本身不足以填满可见区域时，把 scroll 拉到底
+        if visible_rows > 0 && ui.scroll + visible_rows > filtered_len {
+            ui.scroll = filtered_len.saturating_sub(visible_rows);
+        }
     }
 
     let rows = filtered_indices
@@ -2051,6 +2156,46 @@ fn render_register_table(
 
     f.render_stateful_widget(t, area, &mut table_state);
 }
+fn render_confirm_quit_dialog(f: &mut ratatui::Frame<'_>, _ui: &Ui) {
+    let dialog_area = centered_rect(50, 25, f.area());
+    let text = vec![
+        Line::from(""),
+        Line::from(Span::styled(
+            t!("run_ui.confirm_quit_title"),
+            Style::default().fg(Color::Yellow).add_modifier(Modifier::BOLD),
+        )),
+        Line::from(""),
+        Line::from(Span::styled(
+            t!("run_ui.confirm_quit_body"),
+            Style::default().fg(Color::White),
+        )),
+        Line::from(""),
+        Line::from(vec![
+            Span::styled("  [Y] ", Style::default().fg(Color::Black).bg(Color::Green)),
+            Span::raw(t!("run_ui.confirm_quit_yes")),
+            Span::raw("   "),
+            Span::styled("  [N] ", Style::default().fg(Color::Black).bg(Color::Red)),
+            Span::raw(t!("run_ui.confirm_quit_no")),
+            Span::raw("   "),
+            Span::styled("  [Esc] ", Style::default().fg(Color::Black).bg(Color::DarkGray)),
+            Span::raw(t!("run_ui.confirm_quit_cancel")),
+        ]),
+    ];
+    f.render_widget(ratatui::widgets::Clear, dialog_area);
+    f.render_widget(
+        ratatui::widgets::Paragraph::new(text)
+            .block(
+                Block::default()
+                    .borders(Borders::ALL)
+                    .border_style(Style::default().fg(Color::Yellow))
+                    .title(t!("run_ui.confirm_quit_title")),
+            )
+            .alignment(ratatui::layout::Alignment::Center)
+            .style(Style::default().bg(Color::Black)),
+        dialog_area,
+    );
+}
+
 fn render_change_bar(s: &AppState, addr: usize) -> Vec<Span<'static>> {
     let history = if addr < s.reg_bar_history.len() {
         &s.reg_bar_history[addr]

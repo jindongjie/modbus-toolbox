@@ -189,6 +189,14 @@ run_ui.change_bar_off: "History bar hidden"
 run_ui.home: "Home"
 run_ui.end: "End"
 
+# Confirm quit dialog
+run_ui.confirm_quit_title: "Confirm Quit"
+run_ui.confirm_quit_body: "Connection is active. Quit back to menu?"
+run_ui.confirm_quit_yes: "Yes, quit"
+run_ui.confirm_quit_no: "No, stay"
+run_ui.confirm_quit_cancel: "Cancel"
+run_ui.confirm_quit_cancelled: "Quit cancelled"
+
 # Byte panel
 byte_panel.build_fail: "Cannot build byte stream"
 byte_panel.tcp_response: "TCP Response · %{func}"

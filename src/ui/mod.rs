@@ -207,6 +207,9 @@ pub struct Ui {
     /// 是否显示值变化历史条形图
     pub show_change_bar: bool,
 
+    /// 是否显示退出确认弹窗（连接中按 Esc 时弹出）
+    pub show_confirm_quit: bool,
+
     // --- 跳转寄存器地址 ---
     /// 是否正在输入目标寄存器地址
     pub goto_mode: bool,
@@ -382,6 +385,7 @@ impl Ui {
             pattern_dialog_duty_buf: String::new(),
             pattern_dialog_duty: 0.5,
             show_change_bar: false,
+            show_confirm_quit: false,
             goto_mode: false,
             goto_buf: String::new(),
             search_mode: false,

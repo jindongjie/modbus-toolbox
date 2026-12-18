@@ -246,6 +246,14 @@ run_ui.change_bar_off: "历史条形图已隐藏"
 run_ui.home: "首页"
 run_ui.end: "末尾"
 
+# 退出确认弹窗
+run_ui.confirm_quit_title: "确认退出"
+run_ui.confirm_quit_body: "连接处于活动状态，确定返回主菜单？"
+run_ui.confirm_quit_yes: "是，退出"
+run_ui.confirm_quit_no: "否，留下"
+run_ui.confirm_quit_cancel: "取消"
+run_ui.confirm_quit_cancelled: "已取消退出"
+
 # 字节流面板
 byte_panel.build_fail: "无法构造字节流"
 byte_panel.tcp_response: "TCP 响应 · %{func}"
