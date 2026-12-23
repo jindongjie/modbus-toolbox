@@ -459,7 +459,10 @@ pub async fn run_ui(
                                     }
                                 }
 
+                                // q or Ctrl+C: exit program (but not when in search/goto/edit mode)
                                 if !ui.edit_mode
+                                    && !ui.search_mode
+                                    && !ui.goto_mode
                                     && (code == KeyCode::Char('q')
                                         || (code == KeyCode::Char('c')
                                             && modifiers.contains(KeyModifiers::CONTROL)))
@@ -1785,16 +1788,18 @@ pub async fn run_ui(
                                                 break Ok(());
                                             } else {
                                                 // 客户端/服务端模式：检查连接是否活跃
+                                                // 注意：io_fail_streak >= 2 表示连接超时/断开，不应弹确认框
                                                 let s = state.read().await;
+                                                let server_err = server_status.read().await.clone();
                                                 let connected = s.last_frame.is_some()
                                                     || (is_client_mode && s.io_fail_streak < 2)
-                                                    || server_status.read().await.is_some();
+                                                    || server_err.is_some();
                                                 drop(s);
                                                 if connected {
                                                     ui.show_confirm_quit = true;
                                                     ui.needs_redraw = true;
                                                 } else {
-                                                    // 未连接 → 直接返回主菜单
+                                                    // 未连接或超时 → 直接返回主菜单，不弹确认框
                                                     break Ok(());
                                                 }
                                             }
