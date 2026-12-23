@@ -715,19 +715,35 @@ pub async fn run_ui(
                                         KeyCode::Enter => {
                                             let addr: usize = ui.goto_buf.parse().unwrap_or(0);
                                             let view = ui.reg_view;
+                                            let s = state.read().await;
                                             let max = if view == REG_VIEW_HOLDING {
-                                                state.read().await.holding.len()
+                                                s.holding.len()
                                             } else if view == REG_VIEW_COILS {
-                                                state.read().await.coils.len()
+                                                s.coils.len()
                                             } else if view == REG_VIEW_DISCRETE {
-                                                state.read().await.discrete.len()
+                                                s.discrete.len()
                                             } else {
-                                                state.read().await.input_registers.len()
+                                                s.input_registers.len()
+                                            };
+                                            let combinations = match view {
+                                                REG_VIEW_HOLDING => &s.holding_combinations,
+                                                REG_VIEW_INPUT => &s.input_combinations,
+                                                _ => &s.holding_combinations,
                                             };
                                             if addr < max {
-                                                ui.selected = addr;
-                                                ui.status_msg = Some(format!("跳转到地址 {}", addr));
+                                                // 跳转目标若是次级寄存器，跳到最近可见寄存器
+                                                let target = if is_secondary_register(addr, combinations) {
+                                                    next_visible_reg(addr, max, combinations)
+                                                        .or_else(|| prev_visible_reg(addr, combinations))
+                                                        .unwrap_or(addr)
+                                                } else {
+                                                    addr
+                                                };
+                                                drop(s);
+                                                ui.selected = target;
+                                                ui.status_msg = Some(format!("跳转到地址 {}", target));
                                             } else {
+                                                drop(s);
                                                 set_status(&mut ui, format!("地址 {} 超出范围 (0-{})", addr, max.saturating_sub(1)));
                                             }
                                             ui.goto_mode = false;
@@ -896,25 +912,42 @@ pub async fn run_ui(
                                                 ui.needs_redraw = true;
                                             }
                                         }
+                                        // Home: 跳到第一个可见（非次级）寄存器；scroll 由渲染层派生，无需手动置 0
                                         KeyCode::Home => {
-                                            ui.selected = 0;
-                                            ui.scroll = 0;
+                                            let s = state.read().await;
+                                            let max = reg_view_len(&s, ui.reg_view);
+                                            let combinations = match ui.reg_view {
+                                                REG_VIEW_HOLDING => &s.holding_combinations,
+                                                REG_VIEW_INPUT => &s.input_combinations,
+                                                _ => &s.holding_combinations,
+                                            };
+                                            let target = (0..max)
+                                                .find(|&i| !is_secondary_register(i, combinations))
+                                                .unwrap_or(0);
+                                            drop(s);
+                                            ui.selected = target;
                                             set_status(&mut ui, t!("run_ui.home"));
                                         }
+                                        // End: 跳到最后一个可见（非次级）寄存器
                                         KeyCode::End => {
-                                            let len = if ui.reg_view == REG_VIEW_HOLDING {
-                                                state.read().await.holding.len()
-                                            } else if ui.reg_view == REG_VIEW_COILS {
-                                                state.read().await.coils.len()
-                                            } else if ui.reg_view == REG_VIEW_DISCRETE {
-                                                state.read().await.discrete.len()
-                                            } else {
-                                                state.read().await.input_registers.len()
+                                            let s = state.read().await;
+                                            let max = reg_view_len(&s, ui.reg_view);
+                                            let combinations = match ui.reg_view {
+                                                REG_VIEW_HOLDING => &s.holding_combinations,
+                                                REG_VIEW_INPUT => &s.input_combinations,
+                                                _ => &s.holding_combinations,
                                             };
-                                            if len > 0 {
-                                                ui.selected = len - 1;
-                                                set_status(&mut ui, t!("run_ui.end"));
-                                            }
+                                            let target = if max > 0 {
+                                                (0..max)
+                                                    .rev()
+                                                    .find(|&i| !is_secondary_register(i, combinations))
+                                                    .unwrap_or(max - 1)
+                                            } else {
+                                                0
+                                            };
+                                            drop(s);
+                                            ui.selected = target;
+                                            set_status(&mut ui, t!("run_ui.end"));
                                         }
 
                                         KeyCode::Char('k') | KeyCode::Up => {
@@ -1877,12 +1910,9 @@ fn render_register_table(
     if ui.selected >= len {
         ui.selected = len.saturating_sub(1);
     }
-    if ui.selected < ui.scroll {
-        ui.scroll = ui.selected;
-    }
-    if visible_rows > 0 && ui.selected >= ui.scroll + visible_rows {
-        ui.scroll = ui.selected + 1 - visible_rows;
-    }
+    // 注意：ui.scroll 现在完全由下方"过滤列表 + selected"派生，
+    // 不再在此处用原始地址提前 clamp（那会与过滤列表位置混淆，导致
+    // 跳转/搜索到远处寄存器后 scroll 与高亮失配、方向键失效）。
 
     // 标题
     let title = match ui.reg_view {
@@ -2002,25 +2032,30 @@ fn render_register_table(
         ui.selected = filtered_indices[0];
     }
 
-    // 先确保 selected 在 filtered_indices 中定位到正确位置，再驱动滚动，
-    // 避免 scroll 被过早 clamp 到过小值导致高亮行落在可见区域之外。
-    if !filtered_indices.is_empty() {
-        let sel_pos = filtered_indices
+    // scroll 完全由"过滤列表中 selected 的位置"派生：
+    //  - 选中项不在可见窗口内 → 滚动使其可见
+    //  - 选中项在可见窗口内   → 保持当前窗口（方向键逐行移动时窗口平滑滚动）
+    // 不再依赖任何可能过期的 ui.scroll 旧值，避免跳转/搜索到远处寄存器后
+    // scroll 与高亮失配、方向键失效。
+    let sel_pos = if filtered_indices.is_empty() {
+        0
+    } else {
+        filtered_indices
             .iter()
             .position(|&x| x == ui.selected)
-            .unwrap_or(0);
-
-        // selected 在可见区域上方
-        if sel_pos < ui.scroll {
-            ui.scroll = sel_pos;
-        }
-        // selected 在可见区域下方
-        if visible_rows > 0 && sel_pos >= ui.scroll + visible_rows {
-            ui.scroll = sel_pos + 1 - visible_rows;
-        }
-        // 过滤列表本身不足以填满可见区域时，把 scroll 拉到底
-        if visible_rows > 0 && ui.scroll + visible_rows > filtered_len {
-            ui.scroll = filtered_len.saturating_sub(visible_rows);
+            .unwrap_or(0)
+    };
+    if visible_rows > 0 {
+        let in_view = ui.scroll < filtered_len
+            && sel_pos >= ui.scroll
+            && sel_pos < ui.scroll + visible_rows;
+        if !in_view {
+            // 选中项不在可见窗口内：优先居中，其次贴边
+            ui.scroll = sel_pos.saturating_sub(visible_rows / 2);
+            let max_scroll = filtered_len.saturating_sub(visible_rows);
+            if ui.scroll > max_scroll {
+                ui.scroll = max_scroll;
+            }
         }
     }
 
@@ -2132,12 +2167,10 @@ fn render_register_table(
     };
 
     let mut table_state = TableState::default();
-    // 在过滤列表中查找当前选中项的行索引
-    let filtered_sel_pos = filtered_indices
-        .iter()
-        .position(|&x| x == ui.selected)
-        .unwrap_or(0);
-    table_state.select(Some(filtered_sel_pos.saturating_sub(ui.scroll)));
+    // 高亮索引使用"过滤列表中的绝对位置"（而非相对窗口偏移）。
+    // ratatui 的 Table 会在选中项超出可见窗口时自动滚动（visible_rows 逻辑），
+    // 因此即使 scroll 计算有偏差，选中行也始终可见、不会被 clamp 到最后一行。
+    table_state.select(Some(sel_pos));
 
     let t = Table::new(rows, col_constraints)
         .header(header)
