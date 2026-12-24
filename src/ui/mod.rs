@@ -9,6 +9,7 @@ use crate::{
 pub mod client_server;
 pub mod menu;
 pub mod monitor;
+pub mod nav_logic;
 pub mod tests_raw;
 
 /// 从字符串解析寄存器数据格式

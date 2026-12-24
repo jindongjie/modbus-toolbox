@@ -2030,18 +2030,12 @@ fn render_register_table(
             .map(|(i, _)| i)
             .collect()
     };
-    let filtered_len = filtered_indices.len();
-
     // 调整 selected 到过滤列表中（也处理 selected 是次级寄存器的情况）
     if !filtered_indices.is_empty() && !filtered_indices.contains(&ui.selected) {
         ui.selected = filtered_indices[0];
     }
 
-    // scroll 完全由"过滤列表中 selected 的位置"派生：
-    //  - 选中项不在可见窗口内 → 滚动使其可见
-    //  - 选中项在可见窗口内   → 保持当前窗口（方向键逐行移动时窗口平滑滚动）
-    // 不再依赖任何可能过期的 ui.scroll 旧值，避免跳转/搜索到远处寄存器后
-    // scroll 与高亮失配、方向键失效。
+    // 在过滤列表中定位 selected 的绝对位置
     let sel_pos = if filtered_indices.is_empty() {
         0
     } else {
@@ -2050,20 +2044,21 @@ fn render_register_table(
             .position(|&x| x == ui.selected)
             .unwrap_or(0)
     };
-    if visible_rows > 0 {
-        let in_view = ui.scroll < filtered_len
-            && sel_pos >= ui.scroll
-            && sel_pos < ui.scroll + visible_rows;
-        if !in_view {
-            // 选中项不在可见窗口内：优先居中，其次贴边
-            ui.scroll = sel_pos.saturating_sub(visible_rows / 2);
-            let max_scroll = filtered_len.saturating_sub(visible_rows);
-            if ui.scroll > max_scroll {
-                ui.scroll = max_scroll;
-            }
-        }
-    }
 
+    // 使用 Vim 风格的 scrolloff 算法计算滚动位置
+    // scrolloff=5: 保持选中行上下至少 5 行上下文，超出时居中
+    const SCROLLOFF: usize = 5;
+    let filtered_len = filtered_indices.len();
+    ui.scroll = crate::ui::nav_logic::compute_scrolloff_scroll(
+        sel_pos,
+        ui.scroll,
+        visible_rows,
+        filtered_len,
+        SCROLLOFF,
+    );
+
+    // 使用计算出的 ui.scroll 构建可见窗口（skip/take）
+    // 高亮索引使用相对位置（sel_pos - ui.scroll），这样我们完全控制视图
     let rows = filtered_indices
         .iter()
         .skip(ui.scroll)
@@ -2172,10 +2167,12 @@ fn render_register_table(
     };
 
     let mut table_state = TableState::default();
-    // 高亮索引使用"过滤列表中的绝对位置"（而非相对窗口偏移）。
-    // ratatui 的 Table 会在选中项超出可见窗口时自动滚动（visible_rows 逻辑），
-    // 因此即使 scroll 计算有偏差，选中行也始终可见、不会被 clamp 到最后一行。
-    table_state.select(Some(sel_pos));
+    // 高亮索引使用相对窗口位置（sel_pos - ui.scroll）。
+    // 由于我们已通过 skip(ui.scroll) 构建了可见窗口，
+    // 且 compute_scrolloff_scroll 保证选中行在窗口内，
+    // 相对位置始终在 [0, visible_rows) 范围内。
+    let relative_pos = sel_pos.saturating_sub(ui.scroll);
+    table_state.select(Some(relative_pos.min(visible_rows.saturating_sub(1))));
 
     let t = Table::new(rows, col_constraints)
         .header(header)
